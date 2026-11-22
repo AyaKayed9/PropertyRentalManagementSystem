@@ -46,24 +46,21 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
                             StreetAddress = p.StreetAddress,
                             AreaSize = p.AreaSize,
                             YearBuilt = p.YearBuilt
-                        }).AsNoTracking()
-                          .FirstOrDefaultAsync();
+                        }).FirstOrDefaultAsync();
         }
         public async Task<bool> PropertyTypeExistsAsync(int id)
         {
             return await _context.PropertyTypes.AnyAsync(pt => pt.PropertyTypeId == id);
         }
-        public async Task<Property> AddAsync(Property property)
+        public async Task AddAsync(Property property)
         {
             _context.Properties.Add(property);
-            await _context.SaveChangesAsync();
-
-            return property;
+            await _context.SaveChangesAsync();           
         }
-        public async Task<Property?> GetEntityByIdAsync(int id)
+        public Task<Property?> GetEntityByIdAsync(int id)
         {
-            return await _context.Properties
-                .FirstOrDefaultAsync(p => p.PropertyId == id);
+            return _context.Properties
+                           .FirstOrDefaultAsync(p => p.PropertyId == id);
 
         }
         public async Task UpdateAsync()

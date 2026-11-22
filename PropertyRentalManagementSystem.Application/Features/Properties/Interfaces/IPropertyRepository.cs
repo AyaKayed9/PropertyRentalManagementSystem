@@ -9,7 +9,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Interfa
     {
         Task<List<PropertyDto>> GetAllAsync();
         Task<PropertyDto?> GetByIdAsync(int id);
-        Task<Property> AddAsync(Property property);
+        Task AddAsync(Property property);
         Task<bool> PropertyTypeExistsAsync(int id);
         Task<Property?> GetEntityByIdAsync(int id);
         Task UpdateAsync();

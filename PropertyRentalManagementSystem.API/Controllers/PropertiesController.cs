@@ -50,7 +50,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult> CreateProperty([FromBody] CreatePropertyDto dto)
+        public async Task<ActionResult> CreateProperty(CreatePropertyDto dto)
         {
 
             var property = await _propertyService.CreateAsync(dto);
@@ -65,7 +65,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpdateProperty(int id, [FromBody] UpdatePropertyDto dto)
+        public async Task<IActionResult> UpdateProperty(int id, UpdatePropertyDto dto)
         {
             if (id <= 0)
             {

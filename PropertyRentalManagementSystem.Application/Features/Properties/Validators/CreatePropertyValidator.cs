@@ -9,7 +9,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Validat
         public CreatePropertyValidator()
         {
             RuleFor(property => property.Title)
-                .NotEmpty()
+                .Must(title => !string.IsNullOrWhiteSpace(title))
                 .WithMessage("Property title is required.")
                 .MaximumLength(150)
                 .WithMessage("Property title cannot exceed 150 characters.");
@@ -19,16 +19,16 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Validat
                 .WithMessage("Description cannot exceed 1000 characters.");
 
             RuleFor(property => property.City)
-                .NotEmpty()
+                .Must(city => !string.IsNullOrWhiteSpace(city))
                 .WithMessage("City is required.")
                 .MaximumLength(50)
-                .WithMessage("City cannot exceed 100 characters.");
+                .WithMessage("City cannot exceed 50 characters.");
 
             RuleFor(property => property.StreetAddress)
-                .NotEmpty()
+                .Must(streetAddress => !string.IsNullOrWhiteSpace(streetAddress))
                 .WithMessage("Street address is required.")
                 .MaximumLength(200)
-                .WithMessage("Street address cannot exceed 250 characters.");
+                .WithMessage("Street address cannot exceed 200 characters.");
 
             RuleFor(property => property.AreaSize)
                 .GreaterThan(0)
