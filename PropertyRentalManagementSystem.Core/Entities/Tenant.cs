@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
+﻿
 namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class Tenant
@@ -23,7 +21,7 @@ public partial class Tenant
 
     public string IdentityDocumentNumber { get; set; } = null!;
 
-    public virtual ICollection<Lease> Leases { get; set; } = new List<Lease>();
+    public ICollection<Lease> Leases { get; set; } = new List<Lease>();
 
-    public virtual ICollection<MaintenanceRequest> MaintenanceRequests { get; set; } = new List<MaintenanceRequest>();
+    public ICollection<MaintenanceRequest> MaintenanceRequests { get; set; } = new List<MaintenanceRequest>();
 }

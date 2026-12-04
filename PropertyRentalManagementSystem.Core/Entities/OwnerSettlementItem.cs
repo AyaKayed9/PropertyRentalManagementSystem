@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class OwnerSettlementItem
 {
@@ -17,7 +14,7 @@ public partial class OwnerSettlementItem
 
     public string? Description { get; set; }
 
-    public virtual Property? Property { get; set; }
+    public Property? Property { get; set; }
 
-    public virtual OwnerSettlement Settlement { get; set; } = null!;
+    public OwnerSettlement Settlement { get; set; } = null!;
 }

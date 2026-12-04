@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class RentPaymentAllocation
 {
@@ -13,7 +10,7 @@ public partial class RentPaymentAllocation
 
     public decimal AllocatedAmount { get; set; }
 
-    public virtual RentCharge Charge { get; set; } = null!;
+    public RentCharge Charge { get; set; } = null!;
 
-    public virtual RentPayment RentPayment { get; set; } = null!;
+    public RentPayment RentPayment { get; set; } = null!;
 }

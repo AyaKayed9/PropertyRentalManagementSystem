@@ -6,7 +6,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.M
 {
     public static class PropertySubTypeMappingExtensions
     {
-        public static PropertySubType ToEntity(this CreatePropertySubTypeDTO dto)
+        public static PropertySubType ToEntity(this CreatePropertySubTypeDto dto)
         {
             return new PropertySubType
             {
@@ -14,9 +14,9 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.M
                 SubTypeName = dto.SubTypeName
             };
         }
-        public static PropertySubTypeDTO ToDto(this PropertySubType pst)
+        public static PropertySubTypeDto ToDto(this PropertySubType pst)
         {
-            return new PropertySubTypeDTO
+            return new PropertySubTypeDto
             {
                 PropertySubTypeId = pst.PropertySubTypeId,
                 PropertyTypeId = pst.PropertyTypeId,
@@ -24,7 +24,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.M
             };
         }
 
-        public static void UpdateEntity(this UpdatePropertySubTypeDTO dto, PropertySubType pst)
+        public static void UpdateEntity(this UpdatePropertySubTypeDto dto, PropertySubType pst)
         {
             pst.PropertyTypeId = dto.PropertyTypeId;
             pst.SubTypeName = dto.SubTypeName;               

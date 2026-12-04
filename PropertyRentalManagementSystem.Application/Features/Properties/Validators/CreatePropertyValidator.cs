@@ -9,7 +9,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Validat
         public CreatePropertyValidator()
         {
             RuleFor(property => property.Title)
-                .Must(title => !string.IsNullOrWhiteSpace(title))
+                .NotEmpty()
                 .WithMessage("Property title is required.")
                 .MaximumLength(150)
                 .WithMessage("Property title cannot exceed 150 characters.");
@@ -19,13 +19,13 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Validat
                 .WithMessage("Description cannot exceed 1000 characters.");
 
             RuleFor(property => property.City)
-                .Must(city => !string.IsNullOrWhiteSpace(city))
+                .NotEmpty()
                 .WithMessage("City is required.")
                 .MaximumLength(50)
                 .WithMessage("City cannot exceed 50 characters.");
 
             RuleFor(property => property.StreetAddress)
-                .Must(streetAddress => !string.IsNullOrWhiteSpace(streetAddress))
+                .NotEmpty()
                 .WithMessage("Street address is required.")
                 .MaximumLength(200)
                 .WithMessage("Street address cannot exceed 200 characters.");
@@ -36,11 +36,10 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Validat
 
             RuleFor(property => property.YearBuilt)
                 .GreaterThan((short)0)
-                .When(property => property.YearBuilt.HasValue)
                 .WithMessage("Year built must be greater than zero.")
                 .LessThanOrEqualTo((short)DateTime.Now.Year)
-                .When(property => property.YearBuilt.HasValue)
-                .WithMessage("Year built cannot be in the future.");
+                .WithMessage("Year built cannot be in the future.")
+                .When(property => property.YearBuilt.HasValue);
 
             RuleFor(property => property.PropertyTypeId)
                 .GreaterThan(0)

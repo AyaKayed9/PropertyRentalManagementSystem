@@ -24,11 +24,11 @@ public partial class Lease
 
     public DateTime CreatedAt { get; set; }
 
-    public virtual ICollection<RentCharge> RentCharges { get; set; } = new List<RentCharge>();
+    public ICollection<RentCharge> RentCharges { get; set; } = new List<RentCharge>();
 
-    public virtual ICollection<RentPayment> RentPayments { get; set; } = new List<RentPayment>();
+    public ICollection<RentPayment> RentPayments { get; set; } = new List<RentPayment>();
 
-    public virtual Tenant Tenant { get; set; } = null!;
+    public Tenant Tenant { get; set; } = null!;
 
-    public virtual Unit Unit { get; set; } = null!;
+    public Unit Unit { get; set; } = null!;
 }

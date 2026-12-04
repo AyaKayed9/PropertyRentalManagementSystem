@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class MaintenanceRequest
 {
@@ -27,13 +24,13 @@ public partial class MaintenanceRequest
 
     public string? Notes { get; set; }
 
-    public virtual ICollection<MaintenanceExpense> MaintenanceExpenses { get; set; } = new List<MaintenanceExpense>();
+    public ICollection<MaintenanceExpense> MaintenanceExpenses { get; set; } = new List<MaintenanceExpense>();
 
-    public virtual Property Property { get; set; } = null!;
+    public Property Property { get; set; } = null!;
 
-    public virtual User RecordedByUser { get; set; } = null!;
+    public User RecordedByUser { get; set; } = null!;
 
-    public virtual Tenant? ReportedByTenant { get; set; }
+    public Tenant? ReportedByTenant { get; set; }
 
-    public virtual Unit? Unit { get; set; }
+    public Unit? Unit { get; set; }
 }

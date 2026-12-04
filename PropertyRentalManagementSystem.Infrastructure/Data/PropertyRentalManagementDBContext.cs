@@ -1,59 +1,40 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PropertyRentalManagementSystem.Domain.Entities;
-namespace PropertyRentalManagementSystem.Infrastructure.Data;
 
+namespace PropertyRentalManagementSystem.Infrastructure.Data;
 public partial class PropertyRentalManagementDBContext : DbContext
 {
     public PropertyRentalManagementDBContext(DbContextOptions<PropertyRentalManagementDBContext> options)
         : base(options)
     {
     }
-
-    public virtual DbSet<AgreementProperty> AgreementProperties { get; set; }
-
-    public virtual DbSet<Lease> Leases { get; set; }
-
-    public virtual DbSet<MaintenanceExpense> MaintenanceExpenses { get; set; }
-
-    public virtual DbSet<MaintenanceRequest> MaintenanceRequests { get; set; }
-
-    public virtual DbSet<OwnerSettlement> OwnerSettlements { get; set; }
-
-    public virtual DbSet<OwnerSettlementItem> OwnerSettlementItems { get; set; }
-
-    public virtual DbSet<OwnerSettlementPayment> OwnerSettlementPayments { get; set; }
-
-    public virtual DbSet<Property> Properties { get; set; }
-
-    public virtual DbSet<PropertyManagementAgreement> PropertyManagementAgreements { get; set; }
-
-    public virtual DbSet<PropertyOwner> PropertyOwners { get; set; }
-
-    public virtual DbSet<PropertyOwnership> PropertyOwnerships { get; set; }
-
-    public virtual DbSet<PropertySubType> PropertySubTypes { get; set; }
-
-    public virtual DbSet<PropertyType> PropertyTypes { get; set; }
-
-    public virtual DbSet<RentCharge> RentCharges { get; set; }
-
-    public virtual DbSet<RentPayment> RentPayments { get; set; }
-
-    public virtual DbSet<RentPaymentAllocation> RentPaymentAllocations { get; set; }
-
-    public virtual DbSet<Role> Roles { get; set; }
-
-    public virtual DbSet<Tenant> Tenants { get; set; }
-
-    public virtual DbSet<Unit> Units { get; set; }
-
-    public virtual DbSet<User> Users { get; set; }
+    public DbSet<AgreementProperty> AgreementProperties { get; set; }
+    public DbSet<Lease> Leases { get; set; }
+    public DbSet<MaintenanceExpense> MaintenanceExpenses { get; set; }
+    public DbSet<MaintenanceRequest> MaintenanceRequests { get; set; }
+    public DbSet<OwnerSettlement> OwnerSettlements { get; set; }
+    public DbSet<OwnerSettlementItem> OwnerSettlementItems { get; set; }
+    public DbSet<OwnerSettlementPayment> OwnerSettlementPayments { get; set; }
+    public DbSet<Property> Properties { get; set; }
+    public DbSet<PropertyManagementAgreement> PropertyManagementAgreements { get; set; }
+    public DbSet<PropertyOwner> PropertyOwners { get; set; }
+    public DbSet<PropertyOwnership> PropertyOwnerships { get; set; }
+    public DbSet<PropertySubType> PropertySubTypes { get; set; }
+    public DbSet<PropertyType> PropertyTypes { get; set; }
+    public DbSet<RentCharge> RentCharges { get; set; }
+    public DbSet<RentPayment> RentPayments { get; set; }
+    public DbSet<RentPaymentAllocation> RentPaymentAllocations { get; set; }
+    public DbSet<Role> Roles { get; set; }
+    public DbSet<Tenant> Tenants { get; set; }
+    public DbSet<Unit> Units { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<PropertyAssignment> PropertyAssignments { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AgreementProperty>(entity =>
         {
-            entity.HasKey(e => e.AgreementPropertyId).HasName("PK__Agreemen__B0D91D9556739FF1");
+            entity.HasKey(e => e.AgreementPropertyId);
 
             entity.HasIndex(e => new { e.AgreementId, e.PropertyId }, "UQ_AgreementProperties_Agreement_Property").IsUnique();
 
@@ -72,7 +53,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<Lease>(entity =>
         {
-            entity.HasKey(e => e.LeaseId).HasName("PK__Leases__21FA58C1A1184C24");
+            entity.HasKey(e => e.LeaseId);
 
             entity.Property(e => e.ContractDate).HasDefaultValueSql("(CONVERT([date],getdate()))");
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(sysdatetime())");
@@ -94,7 +75,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<MaintenanceExpense>(entity =>
         {
-            entity.HasKey(e => e.MaintenanceExpenseId).HasName("PK__Maintena__2F42FC29F76A020A");
+            entity.HasKey(e => e.MaintenanceExpenseId);
 
             entity.Property(e => e.Amount).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Description).HasMaxLength(500);
@@ -112,7 +93,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<MaintenanceRequest>(entity =>
         {
-            entity.HasKey(e => e.MaintenanceRequestId).HasName("PK__Maintena__ADBE63E4F8D0A1C5");
+            entity.HasKey(e => e.MaintenanceRequestId);
 
             entity.Property(e => e.Description).HasMaxLength(1000);
             entity.Property(e => e.Notes).HasMaxLength(500);
@@ -144,7 +125,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<OwnerSettlement>(entity =>
         {
-            entity.HasKey(e => e.SettlementId).HasName("PK__OwnerSet__7712545AC7B3F8B0");
+            entity.HasKey(e => e.SettlementId);
 
             entity.HasIndex(e => new { e.OwnerId, e.SettlementPeriod }, "UQ_OwnerSettlements_Owner_Period").IsUnique();
 
@@ -163,7 +144,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<OwnerSettlementItem>(entity =>
         {
-            entity.HasKey(e => e.SettlementItemId).HasName("PK__OwnerSet__3C08C7C91630E5AC");
+            entity.HasKey(e => e.SettlementItemId);
 
             entity.Property(e => e.Amount).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Description).HasMaxLength(500);
@@ -181,7 +162,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<OwnerSettlementPayment>(entity =>
         {
-            entity.HasKey(e => e.SettlementPaymentId).HasName("PK__OwnerSet__725023A591AF7DA4");
+            entity.HasKey(e => e.SettlementPaymentId);
 
             entity.Property(e => e.Amount).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Notes).HasMaxLength(500);
@@ -195,11 +176,14 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<Property>(entity =>
         {
+            entity.HasKey(e => e.PropertyId);
+
             entity.Property(e => e.AreaSize).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.City).HasMaxLength(50);
             entity.Property(e => e.PropertyStatus).HasMaxLength(30);
             entity.Property(e => e.StreetAddress).HasMaxLength(200);
             entity.Property(e => e.Title).HasMaxLength(150);
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
 
             entity.HasOne(d => d.PropertyType).WithMany(p => p.Properties)
                 .HasForeignKey(d => d.PropertyTypeId)
@@ -209,7 +193,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<PropertyManagementAgreement>(entity =>
         {
-            entity.HasKey(e => e.AgreementId).HasName("PK__Property__0A3082C3EC192C54");
+            entity.HasKey(e => e.AgreementId);
 
             entity.Property(e => e.MonthlyManagementFee).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Notes).HasMaxLength(500);
@@ -222,7 +206,11 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<PropertyOwner>(entity =>
         {
-            entity.HasKey(e => e.OwnerId).HasName("PK__Property__819385B8E114C088");
+            entity.HasKey(e => e.OwnerId);
+
+            entity.HasIndex(e => e.UserId, "UX_PropertyOwners_UserId")
+                .IsUnique()
+                .HasFilter("([userid] IS NOT NULL)");
 
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DisplayName).HasMaxLength(150);
@@ -236,6 +224,10 @@ public partial class PropertyRentalManagementDBContext : DbContext
             entity.Property(e => e.PhoneNumber)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+
+            entity.HasOne(d => d.User).WithOne(p => p.PropertyOwner)
+                .HasForeignKey<PropertyOwner>(d => d.UserId)
+                .HasConstraintName("FK_PropertyOwners_Users");
         });
 
         modelBuilder.Entity<PropertyOwnership>(entity =>
@@ -257,7 +249,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<PropertySubType>(entity =>
         {
-            entity.HasKey(e => e.PropertySubTypeId).HasName("PK_PropertySubTypeId");
+            entity.HasKey(e => e.PropertySubTypeId);
 
             entity.HasIndex(e => e.SubTypeName, "UQ_PropertySubTypes_PropertyType_Name").IsUnique();
 
@@ -271,12 +263,13 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<PropertyType>(entity =>
         {
+            entity.HasKey(e => e.PropertyTypeId);
             entity.Property(e => e.TypeName).HasMaxLength(20);
         });
 
         modelBuilder.Entity<RentCharge>(entity =>
         {
-            entity.HasKey(e => e.ChargeId).HasName("PK__RentChar__17FC361B04060582");
+            entity.HasKey(e => e.ChargeId);
 
             entity.HasIndex(e => new { e.LeaseId, e.ChargeMonth }, "UQ_RentCharges_Lease_Month").IsUnique();
 
@@ -291,7 +284,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<RentPayment>(entity =>
         {
-            entity.HasKey(e => e.RentPaymentId).HasName("PK__RentPaym__1578A94227A58D08");
+            entity.HasKey(e => e.RentPaymentId);
 
             entity.Property(e => e.Amount).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Notes).HasMaxLength(500);
@@ -305,7 +298,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<RentPaymentAllocation>(entity =>
         {
-            entity.HasKey(e => e.AllocationId).HasName("PK__RentPaym__B3C6D64B1F05A2E2");
+            entity.HasKey(e => e.AllocationId);
 
             entity.HasIndex(e => new { e.RentPaymentId, e.ChargeId }, "UQ_RentPaymentAllocations_Payment_Charge").IsUnique();
 
@@ -324,13 +317,14 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<Role>(entity =>
         {
+            entity.HasKey(e => e.RoleId);
             entity.Property(e => e.RoleId).ValueGeneratedNever();
             entity.Property(e => e.RoleName).HasMaxLength(40);
         });
 
         modelBuilder.Entity<Tenant>(entity =>
         {
-            entity.HasKey(e => e.TenantId).HasName("PK__Tenants__2E9B47E1207B9281");
+            entity.HasKey(e => e.TenantId);
 
             entity.HasIndex(e => new { e.IdentityDocumentType, e.IdentityDocumentNumber }, "UQ_Tenants_IdentityDocument").IsUnique();
 
@@ -346,6 +340,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
 
         modelBuilder.Entity<Unit>(entity =>
         {
+            entity.HasKey(e => e.UnitId);
             entity.HasIndex(e => new { e.PropertyId, e.UnitNumber }, "UQ_Units_Property_UnitNumber").IsUnique();
 
             entity.Property(e => e.AreaSize).HasColumnType("decimal(10, 2)");
@@ -357,18 +352,23 @@ public partial class PropertyRentalManagementDBContext : DbContext
                 .HasForeignKey(d => d.PropertyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Units_Properties");
+
+            entity.HasOne(d => d.PropertySubType).WithMany(p => p.Units)
+                .HasForeignKey(d => d.PropertySubTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Units_PropertySubTypes");
         });
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(e => e.UserId).HasName("PK_Users_UserId");
+            entity.HasKey(e => e.UserId);
 
             entity.HasIndex(e => e.Email, "UQ_Users_Email").IsUnique();
 
             entity.HasIndex(e => e.PhoneNumber, "UQ_Users_PhoneNumber").IsUnique();
 
             entity.Property(e => e.CreatedAt).HasColumnType("datetime");
-            entity.Property(e => e.Email).HasMaxLength(150);
+            entity.Property(e => e.Email).HasMaxLength(254);
             entity.Property(e => e.FirstName).HasMaxLength(50);
             entity.Property(e => e.LastName).HasMaxLength(50);
             entity.Property(e => e.PasswordHash).HasMaxLength(255);
@@ -387,9 +387,35 @@ public partial class PropertyRentalManagementDBContext : DbContext
                         .HasConstraintName("FK_UserRoles_Users"),
                     j =>
                     {
-                        j.HasKey("UserId", "RoleId").HasName("PK_UserRoles_1");
+                        j.HasKey("UserId", "RoleId");
                         j.ToTable("UserRoles");
                     });
+        });
+
+        modelBuilder.Entity<PropertyAssignment>(entity =>
+        {
+            entity.HasKey(e => e.PropertyAssignmentId);
+
+            entity.HasOne(e => e.Property)
+                .WithMany(p => p.PropertyAssignments)
+                .HasForeignKey(e => e.PropertyId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(e => e.User)
+                .WithMany(u => u.PropertyAssignments)
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.Property(e => e.AssignedAt)
+                .HasColumnType("datetime");
+
+            entity.Property(e => e.EndedAt)
+                .HasColumnType("datetime");
+
+            entity.HasIndex(e => e.PropertyId)
+                .IsUnique()
+                .HasFilter("[EndedAt] IS NULL")
+                .HasDatabaseName("UX_PropertyAssignments_ActiveProperty");
         });
 
         OnModelCreatingPartial(modelBuilder);

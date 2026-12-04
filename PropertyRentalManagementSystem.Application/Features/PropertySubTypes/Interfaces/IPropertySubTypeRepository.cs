@@ -6,12 +6,13 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.I
 {
     public interface IPropertySubTypeRepository
     {
-        Task<List<PropertySubTypeDTO>> GetAllAsync();
-        Task<bool> PropertyTypeExistsAsync(int id);
+        Task<List<PropertySubTypeDto>> GetAllAsync();
+        Task<bool> PropertyTypeExistsAsync(int propertySubTypeId);
         Task AddAsync(PropertySubType propertySubType);
-        Task<PropertySubTypeDTO?> GetByIdAsync(int id);
-        Task<PropertySubType?> GetEntityByIdAsync(int id);
+        Task<PropertySubTypeDto?> GetByIdAsync(int propertySubTypeId);
+        Task<PropertySubType?> GetEntityByIdAsync(int propertySubTypeId);
         Task UpdateAsync();
+        Task<bool> HasUnitsAsync(int propertySubTypeId);
         Task DeleteAsync(PropertySubType propertySubType);
     }
 }

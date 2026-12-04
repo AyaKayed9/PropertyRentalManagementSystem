@@ -4,8 +4,6 @@ using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Inter
 using PropertyRentalManagementSystem.Domain.Entities;
 using PropertyRentalManagementSystem.Infrastructure.Data;
 
-
-
 namespace PropertyRentalManagementSystem.Infrastructure.Repositories
 {
     public class PropertySubTypeRepository : IPropertySubTypeRepository
@@ -15,53 +13,54 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         {
             _context= context;
         }
-
-        public async Task<List<PropertySubTypeDTO>> GetAllAsync()
+        public Task<List<PropertySubTypeDto>> GetAllAsync()
         {
-            return await _context.PropertySubTypes
-                            .Select(pst => new PropertySubTypeDTO
-                            {
-                                PropertySubTypeId = pst.PropertySubTypeId,
-                                PropertyTypeId = pst.PropertyTypeId,
-                                SubTypeName = pst.SubTypeName
-
-                            }).AsNoTracking()
-                            .ToListAsync();
+            return _context.PropertySubTypes
+                         .Select(pst => new PropertySubTypeDto
+                         {
+                             PropertySubTypeId = pst.PropertySubTypeId,
+                             PropertyTypeId = pst.PropertyTypeId,
+                             SubTypeName = pst.SubTypeName
+                         
+                         }).ToListAsync();
         }
-        public async Task<bool> PropertyTypeExistsAsync(int id)
+        public Task<bool> PropertyTypeExistsAsync(int propertyTypeId)
         {
-            return await _context.PropertyTypes.AnyAsync(pt => pt.PropertyTypeId == id);
+            return _context.PropertyTypes.AnyAsync(pt => pt.PropertyTypeId == propertyTypeId);
         }
-
-        public async Task<PropertySubTypeDTO?> GetByIdAsync(int id)
+        public Task<PropertySubTypeDto?> GetByIdAsync(int propertySubTypeId)
         {
-            return await _context.PropertySubTypes
-                          .Where(pst => pst.PropertySubTypeId == id)
-                          .Select(p => new PropertySubTypeDTO
+            return _context.PropertySubTypes
+                          .Where(pst => pst.PropertySubTypeId == propertySubTypeId)
+                          .Select(p => new PropertySubTypeDto
                           {
+                              PropertySubTypeId = p.PropertySubTypeId,
                               SubTypeName = p.SubTypeName,
                               PropertyTypeId = p.PropertyTypeId
                           }).FirstOrDefaultAsync();
         }
-        public async Task AddAsync(PropertySubType propertySubType)
+        public Task AddAsync(PropertySubType propertySubType)
         {
             _context.PropertySubTypes.Add(propertySubType);
-
-            await _context.SaveChangesAsync();
+            return _context.SaveChangesAsync();
         }
-        public Task<PropertySubType?> GetEntityByIdAsync(int id)
+        public Task<PropertySubType?> GetEntityByIdAsync(int propertySubTypeId)
         {
-            return  _context.PropertySubTypes                           
-                            .FirstOrDefaultAsync(pst => pst.PropertySubTypeId == id);
+            return _context.PropertySubTypes
+                            .FirstOrDefaultAsync(pst => pst.PropertySubTypeId == propertySubTypeId);
         }
-        public async Task UpdateAsync()
+        public Task UpdateAsync()
         {
-            await _context.SaveChangesAsync();
+            return _context.SaveChangesAsync();
         }
-        public async Task DeleteAsync(PropertySubType propertySubType)
+        public Task DeleteAsync(PropertySubType propertySubType)
         {
             _context.PropertySubTypes.Remove(propertySubType);
-            await _context.SaveChangesAsync();
+            return _context.SaveChangesAsync();
+        }
+        public Task<bool> HasUnitsAsync(int propertySubTypeId)
+        {
+            return _context.Units.AnyAsync(u => u.PropertySubTypeId == propertySubTypeId);
         }
     }
 }

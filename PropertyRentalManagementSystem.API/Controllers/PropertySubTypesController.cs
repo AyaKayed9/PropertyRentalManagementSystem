@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
 
 namespace PropertyRentalManagementSystem.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class PropertySubTypesController : ControllerBase
@@ -12,30 +14,31 @@ namespace PropertyRentalManagementSystem.API.Controllers
         public PropertySubTypesController(IPropertySubTypeService propertySubTypeService)
         {
             _propertySubTypeService = propertySubTypeService;
-        }
-        
+        }        
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<PropertySubTypeDTO>>> GetAllPropertySubTypes()
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<List<PropertySubTypeDto>>> GetAllPropertySubTypes()
         {
             var propertySubTypes =await _propertySubTypeService.GetAllAsync();
 
             return Ok(propertySubTypes);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{propertySubTypeId}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<PropertySubTypeDTO>> GetPropertySubTypeById(int id)
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<PropertySubTypeDto>> GetPropertySubTypeById(int propertySubTypeId)
         {
-            if (id <= 0)
+            if (propertySubTypeId <= 0)
             {
                 return BadRequest("Invalid Property SubType ID.");
             }
 
-            var propertySubType = await _propertySubTypeService.GetByIdAsync(id);
+            var propertySubType = await _propertySubTypeService.GetByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)
             {
@@ -45,10 +48,13 @@ namespace PropertyRentalManagementSystem.API.Controllers
             return Ok(propertySubType);
         }
         [HttpPost]
+        [Authorize(Roles = "Administrator")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
 
-        public async Task<ActionResult<PropertySubTypeDTO>> CreatePropertySubType(CreatePropertySubTypeDTO dto)
+        public async Task<ActionResult<PropertySubTypeDto>> CreatePropertySubType(CreatePropertySubTypeDto dto)
         {
             var propertySubType = await _propertySubTypeService.CreateAsync(dto);
 
@@ -57,36 +63,42 @@ namespace PropertyRentalManagementSystem.API.Controllers
                                    propertySubType);
         }
 
-        [HttpPut]
+        [HttpPut("{propertySubTypeId}")]
+        [Authorize(Roles = "Administrator")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> UpdatePropertySubType(int id, UpdatePropertySubTypeDTO dto)
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> UpdatePropertySubType(int propertySubTypeId, UpdatePropertySubTypeDto dto)
         {
-            if (id <= 0)
+            if (propertySubTypeId <= 0)
             {
                 return BadRequest("Invalid Property SubType ID.");
             }
-            var isUpdated = await _propertySubTypeService.UpdateAsync(id, dto);
+            var isUpdated = await _propertySubTypeService.UpdateAsync(propertySubTypeId, dto);
 
             if (!isUpdated)
                 return NotFound("Property SubType not found.");
 
             return NoContent();
         }
-        [HttpDelete("{id}")]
+        [HttpDelete("{propertySubTypeId}")]
+        [Authorize(Roles = "Administrator")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
-        public async Task<IActionResult> DeletePropertySubType(int id)
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> DeletePropertySubType(int propertySubTypeId)
         {
-            if (id <= 0)
+            if (propertySubTypeId <= 0)
             {
                 return BadRequest("Invalid Property SubType ID.");
             }
 
-            var isDeleted = await _propertySubTypeService.DeleteAsync(id);
+            var isDeleted = await _propertySubTypeService.DeleteAsync(propertySubTypeId);
 
             if (!isDeleted)
                 return NotFound("Property SubType not found.");

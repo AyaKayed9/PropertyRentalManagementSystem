@@ -17,7 +17,7 @@ public partial class RentPayment
 
     public string? Notes { get; set; }
 
-    public virtual Lease Lease { get; set; } = null!;
+    public Lease Lease { get; set; } = null!;
 
-    public virtual ICollection<RentPaymentAllocation> RentPaymentAllocations { get; set; } = new List<RentPaymentAllocation>();
+    public ICollection<RentPaymentAllocation> RentPaymentAllocations { get; set; } = new List<RentPaymentAllocation>();
 }

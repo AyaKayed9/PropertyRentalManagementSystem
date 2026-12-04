@@ -16,7 +16,8 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Mapping
                 City = dto.City,
                 StreetAddress = dto.StreetAddress,
                 AreaSize = dto.AreaSize,
-                YearBuilt = dto.YearBuilt
+                YearBuilt = dto.YearBuilt,
+                IsActive = true
             };
         }
 
@@ -32,7 +33,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Mapping
                 City = property.City,
                 StreetAddress = property.StreetAddress,
                 AreaSize = property.AreaSize,
-                YearBuilt = property.YearBuilt
+                YearBuilt = property.YearBuilt,
+                IsActive= property.IsActive              
+
             };
         }
 

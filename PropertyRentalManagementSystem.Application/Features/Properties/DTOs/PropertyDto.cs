@@ -11,6 +11,7 @@
         public string StreetAddress { get; set; } = null!;
         public decimal AreaSize { get; set; }
         public short? YearBuilt { get; set; }
+        public bool IsActive { get; set; }
 
     }
 }

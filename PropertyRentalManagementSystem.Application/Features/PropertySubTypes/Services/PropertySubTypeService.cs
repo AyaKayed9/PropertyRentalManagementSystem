@@ -1,9 +1,7 @@
 ﻿using FluentValidation;
-using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Mappings;
-using System.Linq.Expressions;
 
 
 namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Services
@@ -11,28 +9,28 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
     public class PropertySubTypeService : IPropertySubTypeService
     {
         private readonly IPropertySubTypeRepository _propertySubTypeRepository;
-        private readonly IValidator<CreatePropertySubTypeDTO> _createValidator;
-        private readonly IValidator<UpdatePropertySubTypeDTO> _updateValidator;
+        private readonly IValidator<CreatePropertySubTypeDto> _createValidator;
+        private readonly IValidator<UpdatePropertySubTypeDto> _updateValidator;
 
         public PropertySubTypeService(IPropertySubTypeRepository propertySubTypeRepository,
-                                       IValidator<CreatePropertySubTypeDTO> createValidator,
-                                       IValidator<UpdatePropertySubTypeDTO> updateValidator)
+                                       IValidator<CreatePropertySubTypeDto> createValidator,
+                                       IValidator<UpdatePropertySubTypeDto> updateValidator)
         { 
             _propertySubTypeRepository = propertySubTypeRepository;
             _createValidator = createValidator;
             _updateValidator = updateValidator;
         }
 
-        public Task<List<PropertySubTypeDTO>> GetAllAsync()
+        public Task<List<PropertySubTypeDto>> GetAllAsync()
         {
             return  _propertySubTypeRepository.GetAllAsync();
         }
 
-        public Task<PropertySubTypeDTO?> GetByIdAsync(int id)
+        public Task<PropertySubTypeDto?> GetByIdAsync(int propertySubTypeId)
         {
-            return _propertySubTypeRepository.GetByIdAsync(id);
+            return _propertySubTypeRepository.GetByIdAsync(propertySubTypeId);
         }
-        public async Task<PropertySubTypeDTO> CreateAsync(CreatePropertySubTypeDTO dto)
+        public async Task<PropertySubTypeDto> CreateAsync(CreatePropertySubTypeDto dto)
         {
             var validationResult = await _createValidator.ValidateAsync(dto);
 
@@ -51,9 +49,9 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
 
             return propertySubType.ToDto();
         }
-        public async Task<bool> UpdateAsync(int id, UpdatePropertySubTypeDTO dto)
+        public async Task<bool> UpdateAsync(int propertySubTypeId, UpdatePropertySubTypeDto dto)
         {
-            var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(id);
+            var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)
             {
@@ -79,17 +77,19 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
             return true;
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<bool> DeleteAsync(int propertySubTypeId)
         {
-            var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(id);
+            var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)
             {
                 return false;
             }
-
+            if (await _propertySubTypeRepository.HasUnitsAsync(propertySubTypeId)) 
+            {
+                throw new InvalidOperationException("Cannot delete this PropertySubType because it has associated units.");
+            }
             await _propertySubTypeRepository.DeleteAsync(propertySubType);
-
 
             return true;
         }

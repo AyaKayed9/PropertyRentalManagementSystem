@@ -15,7 +15,6 @@ namespace PropertyRentalManagementSystem.API.Middleware
             _next = next;
             _logger = logger;
         }
-
         public async Task InvokeAsync(HttpContext context)
         {
             try
@@ -30,24 +29,24 @@ namespace PropertyRentalManagementSystem.API.Middleware
                 {
                     throw;
                 }
-
                 context.Response.Clear();
 
                 context.Response.StatusCode = ex switch
                 {
                     FluentValidation.ValidationException =>
                         (int)HttpStatusCode.BadRequest,
-
                     ArgumentException =>
                         (int)HttpStatusCode.BadRequest,
-
                     KeyNotFoundException =>
                         (int)HttpStatusCode.NotFound,
+                    UnauthorizedAccessException =>
+                        (int)HttpStatusCode.Unauthorized,
+                    InvalidOperationException=>
+                        (int)HttpStatusCode.Conflict,                       
 
-                    _ =>
+                _ =>
                         (int)HttpStatusCode.InternalServerError
                 };
-
                 context.Response.ContentType = "application/json";
 
                 string message = ex switch
@@ -55,6 +54,7 @@ namespace PropertyRentalManagementSystem.API.Middleware
                     FluentValidation.ValidationException => ex.Message,
                     ArgumentException => ex.Message,
                     KeyNotFoundException => ex.Message,
+                    UnauthorizedAccessException => ex.Message,
                     _ => "An unexpected error occurred."
                 };
 

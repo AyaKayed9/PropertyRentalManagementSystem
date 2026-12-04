@@ -4,7 +4,7 @@ using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 
 namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Validators
 {
-    public class CreatePropertySubTypeValidator : AbstractValidator<CreatePropertySubTypeDTO>
+    public class CreatePropertySubTypeValidator : AbstractValidator<CreatePropertySubTypeDto>
     {
         public CreatePropertySubTypeValidator()
         {
@@ -13,7 +13,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.V
                 .WithMessage("Invalid property type ID.");
 
             RuleFor(pst=> pst.SubTypeName)
-                .Must(name => !string.IsNullOrWhiteSpace(name))
+                .NotEmpty()
                 .WithMessage("Property SubType Name is required.")
                 .MaximumLength(40)
                 .WithMessage("Property SubType Name cannot exceed 40 characters.");

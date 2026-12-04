@@ -24,9 +24,13 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
         {
             return _propertyRepository.GetAllAsync();
         }
-        public Task<PropertyDto?> GetByIdAsync(int id)
+        public Task<List<PropertyDto>> GetAllArchivedAsync()
         {
-            return _propertyRepository.GetByIdAsync(id);
+            return _propertyRepository.GetAllArchivedAsync();
+        }
+        public Task<PropertyDto?> GetByIdAsync(int propertyId)
+        {
+            return _propertyRepository.GetByIdAsync(propertyId);
         }        
         public async Task<PropertyDto> CreateAsync(CreatePropertyDto dto)
         {
@@ -50,9 +54,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
             return property.ToDto();
 
         }
-        public async Task<bool> UpdateAsync(int id, UpdatePropertyDto dto)
+        public async Task<bool> UpdateAsync(int propertyId, UpdatePropertyDto dto)
         {
-            var property = await _propertyRepository.GetEntityByIdAsync(id);
+            var property = await _propertyRepository.GetEntityByIdAsync(propertyId);
 
             if (property == null)
             {
@@ -63,7 +67,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
 
             if (!validationResult.IsValid)
             {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
+                throw new ValidationException(validationResult.Errors);
             }
 
             if (!await _propertyRepository.PropertyTypeExistsAsync(dto.PropertyTypeId))
@@ -77,19 +81,13 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
 
             return true;
         }
-
-        public async Task<bool> DeleteAsync(int id)
+        public Task<bool> ActivateAsync(int propertyId)
         {
-            var property = await _propertyRepository.GetEntityByIdAsync(id);
-
-            if(property == null)
-            {
-                return false;
-            }
-
-            await _propertyRepository.DeleteAsync(property);
-
-            return true;
+            return _propertyRepository.ActivateAsync(propertyId);
+        }
+        public Task<bool> DeactivateAsync(int propertyId)
+        {
+            return _propertyRepository.DeactivateAsync(propertyId);
         }
     }
 }

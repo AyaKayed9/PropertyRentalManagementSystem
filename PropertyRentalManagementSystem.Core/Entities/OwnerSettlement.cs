@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class OwnerSettlement
 {
@@ -27,7 +24,7 @@ public partial class OwnerSettlement
 
     public virtual PropertyOwner Owner { get; set; } = null!;
 
-    public virtual ICollection<OwnerSettlementItem> OwnerSettlementItems { get; set; } = new List<OwnerSettlementItem>();
+    public ICollection<OwnerSettlementItem> OwnerSettlementItems { get; set; } = new List<OwnerSettlementItem>();
 
-    public virtual ICollection<OwnerSettlementPayment> OwnerSettlementPayments { get; set; } = new List<OwnerSettlementPayment>();
+    public ICollection<OwnerSettlementPayment> OwnerSettlementPayments { get; set; } = new List<OwnerSettlementPayment>();
 }

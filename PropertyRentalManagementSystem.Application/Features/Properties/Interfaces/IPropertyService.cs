@@ -5,9 +5,11 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Interfa
     public interface IPropertyService
     {
         Task<List<PropertyDto>> GetAllAsync();
-        Task<PropertyDto?> GetByIdAsync(int id);
+        Task<List<PropertyDto>> GetAllArchivedAsync();
+        Task<PropertyDto?> GetByIdAsync(int propertyId);
         Task<PropertyDto> CreateAsync(CreatePropertyDto dto);
-        Task<bool> UpdateAsync(int id,UpdatePropertyDto dto);
-        Task<bool> DeleteAsync(int id);
+        Task<bool> UpdateAsync(int propertyId, UpdatePropertyDto dto);
+        Task<bool> DeactivateAsync(int propertyId);
+        Task<bool> ActivateAsync(int propertyId);
     }
 }
