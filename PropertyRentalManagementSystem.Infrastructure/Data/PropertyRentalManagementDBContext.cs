@@ -2,6 +2,7 @@
 using PropertyRentalManagementSystem.Domain.Entities;
 
 namespace PropertyRentalManagementSystem.Infrastructure.Data;
+
 public partial class PropertyRentalManagementDBContext : DbContext
 {
     public PropertyRentalManagementDBContext(DbContextOptions<PropertyRentalManagementDBContext> options)

@@ -17,9 +17,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
                            UpdateUserValidator updateUserValidator, UpdateMyProfileValidator updateMyProfileValidator)
         {
             _userRepository = userRepository;
-            _createUserValidator= createuserValidator;
-            _updateUserValidator= updateUserValidator;
-            _updateMyProfileValidator= updateMyProfileValidator;
+            _createUserValidator = createuserValidator;
+            _updateUserValidator = updateUserValidator;
+            _updateMyProfileValidator = updateMyProfileValidator;
         }
 
         public Task<List<UserDto>> GetAllAsync()
@@ -34,10 +34,10 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
         {
             var validationResult = await _createUserValidator.ValidateAsync(dto);
 
-            if (!validationResult.IsValid) 
+            if (!validationResult.IsValid)
             {
                 throw new FluentValidation.ValidationException(validationResult.Errors);
-            }            
+            }
 
             var roles = await _userRepository.GetRolesByIdAsync(dto.RoleIds);
 
@@ -45,15 +45,15 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
             {
                 throw new FluentValidation.ValidationException("One or more role IDs do not exist.");
             }
-            
+
             var user = dto.ToEntity();
             user.Roles = roles;
 
             await _userRepository.AddAsync(user);
 
-            return user.ToDto();           
+            return user.ToDto();
         }
-        
+
         public async Task<bool> UpdateAsync(int userId, UpdateUserDto dto)
         {
             var user = await _userRepository.GetEntityByIdAsync(userId);
@@ -74,7 +74,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
 
             await _userRepository.UpdateAsync();
 
-            return true;     
+            return true;
         }
         public async Task<bool> UpdateStatusAsync(int userId, UpdateUserStatusDto dto)
         {

@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PropertyRentalManagementSystem.Application.Features.Properties.DTOs;
 using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
-using Microsoft.AspNetCore.Authorization;
 
 namespace PropertyRentalManagementSystem.API.Controllers
 {
@@ -70,7 +70,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
             {
                 return NotFound();
             }
-          
+
             return Ok(property);
         }
         [HttpPost]
@@ -124,15 +124,15 @@ namespace PropertyRentalManagementSystem.API.Controllers
 
         public async Task<IActionResult> ActivateProperty(int propertyId)
         {
-            if (propertyId <= 0) 
+            if (propertyId <= 0)
             {
                 return BadRequest("Invalid Property ID.");
             }
 
             var isActivated = await _propertyService.ActivateAsync(propertyId);
-            if (!isActivated)             
+            if (!isActivated)
                 return NotFound("Property not found.");
-            
+
 
             return NoContent();
         }
@@ -153,9 +153,9 @@ namespace PropertyRentalManagementSystem.API.Controllers
             }
 
             var isDeactivated = await _propertyService.DeactivateAsync(propertyId);
-            if (!isDeactivated)            
+            if (!isDeactivated)
                 return NotFound("Property not found.");
-            
+
 
             return NoContent();
         }

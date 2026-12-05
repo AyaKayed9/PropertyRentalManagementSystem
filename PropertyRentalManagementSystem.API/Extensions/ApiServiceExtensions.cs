@@ -1,6 +1,7 @@
 ﻿using Microsoft.OpenApi.Models;
 
 namespace PropertyRentalManagementSystem.API.Extensions;
+
 public static class ApiServiceExtensions
 {
     public static IServiceCollection AddApiServices(

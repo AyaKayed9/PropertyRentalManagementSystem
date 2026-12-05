@@ -10,6 +10,6 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Interfaces
         Task<List<Role>> GetRolesByIdAsync(List<short> roleIds);
         Task AddAsync(User user);
         Task<User?> GetEntityByIdAsync(int userId);
-        Task UpdateAsync();      
+        Task UpdateAsync();
     }
 }

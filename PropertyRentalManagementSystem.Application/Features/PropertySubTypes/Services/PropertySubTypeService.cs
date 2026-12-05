@@ -15,7 +15,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
         public PropertySubTypeService(IPropertySubTypeRepository propertySubTypeRepository,
                                        IValidator<CreatePropertySubTypeDto> createValidator,
                                        IValidator<UpdatePropertySubTypeDto> updateValidator)
-        { 
+        {
             _propertySubTypeRepository = propertySubTypeRepository;
             _createValidator = createValidator;
             _updateValidator = updateValidator;
@@ -23,7 +23,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
 
         public Task<List<PropertySubTypeDto>> GetAllAsync()
         {
-            return  _propertySubTypeRepository.GetAllAsync();
+            return _propertySubTypeRepository.GetAllAsync();
         }
 
         public Task<PropertySubTypeDto?> GetByIdAsync(int propertySubTypeId)
@@ -34,7 +34,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
         {
             var validationResult = await _createValidator.ValidateAsync(dto);
 
-            if (!validationResult.IsValid) 
+            if (!validationResult.IsValid)
             {
                 throw new FluentValidation.ValidationException(validationResult.Errors);
             }
@@ -85,7 +85,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
             {
                 return false;
             }
-            if (await _propertySubTypeRepository.HasUnitsAsync(propertySubTypeId)) 
+            if (await _propertySubTypeRepository.HasUnitsAsync(propertySubTypeId))
             {
                 throw new InvalidOperationException("Cannot delete this PropertySubType because it has associated units.");
             }

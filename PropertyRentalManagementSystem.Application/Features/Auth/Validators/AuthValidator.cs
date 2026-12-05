@@ -5,7 +5,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth.Validators
 {
     public class AuthValidator : AbstractValidator<LoginRequestDto>
     {
-        public AuthValidator() 
+        public AuthValidator()
         {
             RuleFor(x => x.Email)
                 .NotEmpty()

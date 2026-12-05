@@ -20,17 +20,17 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
             return _context.Properties
                         .Where(p => p.IsActive)
                         .Select(p => new PropertyDto
-                         {
-                             PropertyId = p.PropertyId,
-                             PropertyTypeId = p.PropertyTypeId,
-                             Title = p.Title,
-                             Description = p.Description,
-                             PropertyStatus = p.PropertyStatus,
-                             City = p.City,
-                             StreetAddress = p.StreetAddress,
-                             AreaSize = p.AreaSize,
-                             YearBuilt = p.YearBuilt,
-                             IsActive = p.IsActive
+                        {
+                            PropertyId = p.PropertyId,
+                            PropertyTypeId = p.PropertyTypeId,
+                            Title = p.Title,
+                            Description = p.Description,
+                            PropertyStatus = p.PropertyStatus,
+                            City = p.City,
+                            StreetAddress = p.StreetAddress,
+                            AreaSize = p.AreaSize,
+                            YearBuilt = p.YearBuilt,
+                            IsActive = p.IsActive
                         }).ToListAsync();
         }
         public Task<List<PropertyDto>> GetAllArchivedAsync()
@@ -76,7 +76,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         public Task AddAsync(Property property)
         {
             _context.Properties.Add(property);
-            return _context.SaveChangesAsync();           
+            return _context.SaveChangesAsync();
         }
         public Task<Property?> GetEntityByIdAsync(int propertyId)
         {
@@ -85,7 +85,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         }
         public async Task UpdateAsync()
         {
-            await _context.SaveChangesAsync();           
+            await _context.SaveChangesAsync();
         }
         public async Task<bool> ActivateAsync(int propertyId)
         {

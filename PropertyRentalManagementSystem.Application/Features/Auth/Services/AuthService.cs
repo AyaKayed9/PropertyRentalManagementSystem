@@ -10,7 +10,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth.Services
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IAuthRepository _authRepository;
         private readonly IValidator<LoginRequestDto> _validator;
-        
+
         public AuthService(IJwtTokenGenerator jwtTokenGenerator, IAuthRepository authRepository,
                            IValidator<LoginRequestDto> validator)
         {
@@ -22,14 +22,14 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth.Services
         public async Task<LoginResponseDto> LoginAsync(LoginRequestDto dto)
         {
             var validationResult = await _validator.ValidateAsync(dto);
-            if(!validationResult.IsValid)
+            if (!validationResult.IsValid)
             {
                 throw new FluentValidation.ValidationException(validationResult.Errors);
             }
 
             var user = await _authRepository.GetUserByEmailAsync(dto.Email);
 
-            if (user == null) 
+            if (user == null)
             {
                 throw new UnauthorizedAccessException("Invalid email or password");
             }
@@ -39,7 +39,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth.Services
                 throw new UnauthorizedAccessException("Your account is inactive.");
             }
 
-            if (user.PasswordHash == null) 
+            if (user.PasswordHash == null)
             {
                 throw new UnauthorizedAccessException("Invalid email or password");
             }

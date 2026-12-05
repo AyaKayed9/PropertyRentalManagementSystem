@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class Unit
 {
     public int UnitId { get; set; }
 
     public int PropertyId { get; set; }
+
+    public int PropertySubTypeId { get; set; }
 
     public string UnitNumber { get; set; } = null!;
 
@@ -28,4 +27,6 @@ public partial class Unit
     public virtual ICollection<MaintenanceRequest> MaintenanceRequests { get; set; } = new List<MaintenanceRequest>();
 
     public virtual Property Property { get; set; } = null!;
+
+    public virtual PropertySubType PropertySubType { get; set; } = null!;
 }

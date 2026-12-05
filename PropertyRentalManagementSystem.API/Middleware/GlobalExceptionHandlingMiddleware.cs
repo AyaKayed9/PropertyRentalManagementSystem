@@ -41,11 +41,11 @@ namespace PropertyRentalManagementSystem.API.Middleware
                         (int)HttpStatusCode.NotFound,
                     UnauthorizedAccessException =>
                         (int)HttpStatusCode.Unauthorized,
-                    InvalidOperationException=>
-                        (int)HttpStatusCode.Conflict,                       
+                    InvalidOperationException =>
+                        (int)HttpStatusCode.Conflict,
 
-                _ =>
-                        (int)HttpStatusCode.InternalServerError
+                    _ =>
+                            (int)HttpStatusCode.InternalServerError
                 };
                 context.Response.ContentType = "application/json";
 

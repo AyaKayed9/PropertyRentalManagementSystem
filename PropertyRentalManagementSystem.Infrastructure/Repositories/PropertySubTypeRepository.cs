@@ -11,7 +11,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         private readonly PropertyRentalManagementDBContext _context;
         public PropertySubTypeRepository(PropertyRentalManagementDBContext context)
         {
-            _context= context;
+            _context = context;
         }
         public Task<List<PropertySubTypeDto>> GetAllAsync()
         {
@@ -21,7 +21,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
                              PropertySubTypeId = pst.PropertySubTypeId,
                              PropertyTypeId = pst.PropertyTypeId,
                              SubTypeName = pst.SubTypeName
-                         
+
                          }).ToListAsync();
         }
         public Task<bool> PropertyTypeExistsAsync(int propertyTypeId)

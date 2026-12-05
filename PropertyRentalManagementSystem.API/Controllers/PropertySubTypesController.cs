@@ -14,14 +14,14 @@ namespace PropertyRentalManagementSystem.API.Controllers
         public PropertySubTypesController(IPropertySubTypeService propertySubTypeService)
         {
             _propertySubTypeService = propertySubTypeService;
-        }        
+        }
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<List<PropertySubTypeDto>>> GetAllPropertySubTypes()
         {
-            var propertySubTypes =await _propertySubTypeService.GetAllAsync();
+            var propertySubTypes = await _propertySubTypeService.GetAllAsync();
 
             return Ok(propertySubTypes);
         }

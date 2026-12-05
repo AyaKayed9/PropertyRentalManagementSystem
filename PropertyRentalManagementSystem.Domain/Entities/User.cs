@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class User
 {
@@ -26,4 +23,5 @@ public partial class User
     public virtual PropertyOwner? PropertyOwner { get; set; }
 
     public virtual ICollection<Role> Roles { get; set; } = new List<Role>();
+    public virtual ICollection<PropertyAssignment> PropertyAssignments { get; set; } = new List<PropertyAssignment>();
 }

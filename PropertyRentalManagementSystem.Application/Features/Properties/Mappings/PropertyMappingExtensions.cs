@@ -34,7 +34,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Mapping
                 StreetAddress = property.StreetAddress,
                 AreaSize = property.AreaSize,
                 YearBuilt = property.YearBuilt,
-                IsActive= property.IsActive              
+                IsActive = property.IsActive
 
             };
         }

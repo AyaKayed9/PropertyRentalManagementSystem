@@ -38,17 +38,17 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<ActionResult<UserDto>> GetUserById(int userId)
         {
-            if (userId <= 0) 
+            if (userId <= 0)
             {
                 return BadRequest("Invalid User ID.");
             }
             var user = await _userService.GetByIdAsync(userId);
 
-            if (user == null) 
+            if (user == null)
             {
                 return NotFound();
             }
-          
+
             return Ok(user);
         }
 
@@ -83,10 +83,10 @@ namespace PropertyRentalManagementSystem.API.Controllers
 
             var isUpdated = await _userService.UpdateAsync(userId, dto);
 
-            if (!isUpdated) 
+            if (!isUpdated)
             {
                 return NotFound("User not Found");
-            }           
+            }
 
             return NoContent();
         }
@@ -122,7 +122,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
 
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId)) 
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
             {
                 return Unauthorized();
             }

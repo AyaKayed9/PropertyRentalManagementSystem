@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PropertyRentalManagementSystem.Application\PropertyRentalManagementSystem.Application.csproj" />
-    <ProjectReference Include="..\PropertyRentalManagementSystem.Core\PropertyRentalManagementSystem.Domain.csproj" />
+    <ProjectReference Include="..\PropertyRentalManagementSystem.Domain\PropertyRentalManagementSystem.Domain.csproj" />
   </ItemGroup>
 
 </Project>

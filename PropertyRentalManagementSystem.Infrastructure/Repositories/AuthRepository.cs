@@ -16,7 +16,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         {
             return _context.Users.AsNoTracking()
                                  .Include(u => u.Roles)
-                                 .FirstOrDefaultAsync(u => u.Email == email);                                 
+                                 .FirstOrDefaultAsync(u => u.Email == email);
         }
     }
 }

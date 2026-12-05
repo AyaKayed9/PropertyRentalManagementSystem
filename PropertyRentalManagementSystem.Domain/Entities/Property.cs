@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class Property
 {
@@ -20,7 +17,7 @@ public partial class Property
     public string StreetAddress { get; set; } = null!;
 
     public decimal AreaSize { get; set; }
-
+    public bool IsActive {  get; set; }
     public short? YearBuilt { get; set; }
 
     public virtual ICollection<AgreementProperty> AgreementProperties { get; set; } = new List<AgreementProperty>();
@@ -34,4 +31,5 @@ public partial class Property
     public virtual PropertyType PropertyType { get; set; } = null!;
 
     public virtual ICollection<Unit> Units { get; set; } = new List<Unit>();
+    public virtual ICollection<PropertyAssignment> PropertyAssignments { get; set; } = new List<PropertyAssignment>();
 }

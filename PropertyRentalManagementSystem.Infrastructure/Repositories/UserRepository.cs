@@ -9,25 +9,25 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
     public class UserRepository : IUserRepository
     {
         private readonly PropertyRentalManagementDBContext _context;
-        public UserRepository(PropertyRentalManagementDBContext context) 
+        public UserRepository(PropertyRentalManagementDBContext context)
         {
             _context = context;
         }
         public Task<List<UserDto>> GetAllAsync()
         {
             return _context.Users.Select(u => new UserDto
-                         {
-                             UserId = u.UserId,
-                             FirstName = u.FirstName,
-                             LastName = u.LastName,
-                             Email = u.Email,
-                             PhoneNumber = u.PhoneNumber,
-                             CreatedAt = u.CreatedAt,
-                             IsActive = u.IsActive,
-                             Roles = u.Roles.Select(r => r.RoleName).ToList()
-                         }).ToListAsync();
-                            
-        }     
+            {
+                UserId = u.UserId,
+                FirstName = u.FirstName,
+                LastName = u.LastName,
+                Email = u.Email,
+                PhoneNumber = u.PhoneNumber,
+                CreatedAt = u.CreatedAt,
+                IsActive = u.IsActive,
+                Roles = u.Roles.Select(r => r.RoleName).ToList()
+            }).ToListAsync();
+
+        }
         public Task<UserDto?> GetByIdAsync(int userId)
         {
             return _context.Users.Where(u => userId == u.UserId)
@@ -59,7 +59,7 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
         public Task UpdateAsync()
         {
             return _context.SaveChangesAsync();
-        }          
-     
+        }
+
     }
 }

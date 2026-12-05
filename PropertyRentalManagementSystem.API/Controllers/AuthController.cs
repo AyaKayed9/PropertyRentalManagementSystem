@@ -11,7 +11,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
-        public AuthController(IAuthService authService) 
+        public AuthController(IAuthService authService)
         {
             _authService = authService;
         }
@@ -22,9 +22,9 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<LoginResponseDto>> Login(LoginRequestDto dto)
-        {          
+        {
             var result = await _authService.LoginAsync(dto);
-                
+
             return Ok(result);
         }
 

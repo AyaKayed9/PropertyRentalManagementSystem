@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace PropertyRentalManagementSystem.Domain.Entities;
+﻿namespace PropertyRentalManagementSystem.Domain.Entities;
 
 public partial class PropertySubType
 {
@@ -12,4 +9,6 @@ public partial class PropertySubType
     public string SubTypeName { get; set; } = null!;
 
     public virtual PropertyType PropertyType { get; set; } = null!;
+
+    public virtual ICollection<Unit> Units { get; set; } = new List<Unit>();
 }

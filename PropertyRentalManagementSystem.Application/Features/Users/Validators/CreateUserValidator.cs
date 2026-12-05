@@ -33,7 +33,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Validators
                  .MaximumLength(20)
                  .WithMessage("Phone Number cannot exceed 20 characters.");
 
-            RuleFor(user=>user.RoleIds)
+            RuleFor(user => user.RoleIds)
                 .NotEmpty()
                 .WithMessage("At least one role must be assigned to the user.")
                 .Must(roleIds => roleIds.Distinct().Count() == roleIds.Count)

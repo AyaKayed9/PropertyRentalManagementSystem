@@ -6,7 +6,7 @@ using PropertyRentalManagementSystem.Application.Features.Properties.Mappings;
 namespace PropertyRentalManagementSystem.Application.Features.Properties.Services
 {
     public class PropertyService : IPropertyService
-    {     
+    {
         private readonly IPropertyRepository _propertyRepository;
         private readonly IValidator<CreatePropertyDto> _createValidator;
         private readonly IValidator<UpdatePropertyDto> _updateValidator;
@@ -18,7 +18,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
             _propertyRepository = propertyRepository;
             _createValidator = createValidator;
             _updateValidator = updateValidator;
-        }     
+        }
 
         public Task<List<PropertyDto>> GetAllAsync()
         {
@@ -31,10 +31,10 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
         public Task<PropertyDto?> GetByIdAsync(int propertyId)
         {
             return _propertyRepository.GetByIdAsync(propertyId);
-        }        
+        }
         public async Task<PropertyDto> CreateAsync(CreatePropertyDto dto)
         {
-           
+
             var validationResult = await _createValidator.ValidateAsync(dto);
 
             if (!validationResult.IsValid)

@@ -12,7 +12,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.V
                 .GreaterThan(0)
                 .WithMessage("Invalid property type ID.");
 
-            RuleFor(pst=> pst.SubTypeName)
+            RuleFor(pst => pst.SubTypeName)
                 .NotEmpty()
                 .WithMessage("Property SubType Name is required.")
                 .MaximumLength(40)

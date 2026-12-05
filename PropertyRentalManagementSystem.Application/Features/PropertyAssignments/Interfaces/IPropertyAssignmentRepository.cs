@@ -2,6 +2,6 @@
 {
     public interface IPropertyAssignmentRepository
     {
-        Task<bool> IsAssignedToUserAsync(int propertyId,int  userId);
+        Task<bool> IsAssignedToUserAsync(int propertyId, int userId);
     }
 }

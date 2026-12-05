@@ -7,7 +7,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Validators
 {
     public class UpdateUserValidator : AbstractValidator<UpdateUserDto>
     {
-        public UpdateUserValidator() 
+        public UpdateUserValidator()
         {
             RuleFor(user => user.FirstName)
                 .NotEmpty()

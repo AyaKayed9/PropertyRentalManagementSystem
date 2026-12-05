@@ -1,6 +1,5 @@
-﻿
+﻿using PropertyRentalManagementSystem.Domain.Entities;
 using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
-using PropertyRentalManagementSystem.Domain.Entities;
 
 namespace PropertyRentalManagementSystem.Application.Features.Users.Mappings
 {
@@ -34,12 +33,12 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Mappings
             };
         }
 
-        public static void UpdateEntity(this UpdateUserDto dto,User user)
+        public static void UpdateEntity(this UpdateUserDto dto, User user)
         {
             user.FirstName = dto.FirstName;
             user.LastName = dto.LastName;
             user.Email = dto.Email;
-            user.PhoneNumber = dto.PhoneNumber;            
+            user.PhoneNumber = dto.PhoneNumber;
         }
         public static void UpdateEntity(this UpdateUserStatusDto dto, User user)
         {
@@ -51,6 +50,6 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Mappings
             user.LastName = dto.LastName;
             user.PhoneNumber = dto.PhoneNumber;
         }
-        
+
     }
 }

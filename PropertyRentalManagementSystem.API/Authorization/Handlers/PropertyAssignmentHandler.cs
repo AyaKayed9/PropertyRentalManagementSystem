@@ -24,7 +24,7 @@ namespace PropertyRentalManagementSystem.API.Authorization.Handlers
             }
 
             var userIdClaim = context.User.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId)) 
+            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
             {
                 return;
             }
@@ -34,7 +34,7 @@ namespace PropertyRentalManagementSystem.API.Authorization.Handlers
             if (isAssigned)
             {
                 context.Succeed(requirement);
-            }       
+            }
         }
     }
 }

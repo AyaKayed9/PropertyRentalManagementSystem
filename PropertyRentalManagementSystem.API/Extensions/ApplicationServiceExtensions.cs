@@ -10,6 +10,7 @@ using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.Users.Services;
 
 namespace PropertyRentalManagementSystem.API.Extensions;
+
 public static class ApplicationServiceExtensions
 {
     public static IServiceCollection AddApplicationServices(

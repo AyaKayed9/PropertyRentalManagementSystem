@@ -20,14 +20,14 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.M
             {
                 PropertySubTypeId = pst.PropertySubTypeId,
                 PropertyTypeId = pst.PropertyTypeId,
-                SubTypeName= pst.SubTypeName
+                SubTypeName = pst.SubTypeName
             };
         }
 
         public static void UpdateEntity(this UpdatePropertySubTypeDto dto, PropertySubType pst)
         {
             pst.PropertyTypeId = dto.PropertyTypeId;
-            pst.SubTypeName = dto.SubTypeName;               
+            pst.SubTypeName = dto.SubTypeName;
         }
     }
 }
