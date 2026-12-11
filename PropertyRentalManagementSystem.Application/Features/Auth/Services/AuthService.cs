@@ -2,7 +2,6 @@
 using PropertyRentalManagementSystem.Application.Features.Auth.DTOs;
 using PropertyRentalManagementSystem.Application.Features.Auth.Interfaces;
 
-
 namespace PropertyRentalManagementSystem.Application.Features.Auth.Services
 {
     public class AuthService : IAuthService
@@ -10,22 +9,17 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth.Services
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IAuthRepository _authRepository;
         private readonly IValidator<LoginRequestDto> _validator;
-
-        public AuthService(IJwtTokenGenerator jwtTokenGenerator, IAuthRepository authRepository,
+        public AuthService(IJwtTokenGenerator jwtTokenGenerator,
+                           IAuthRepository authRepository,
                            IValidator<LoginRequestDto> validator)
         {
             _jwtTokenGenerator = jwtTokenGenerator;
             _authRepository = authRepository;
             _validator = validator;
         }
-
         public async Task<LoginResponseDto> LoginAsync(LoginRequestDto dto)
         {
-            var validationResult = await _validator.ValidateAsync(dto);
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _validator.ValidateAndThrowAsync(dto);
 
             var user = await _authRepository.GetUserByEmailAsync(dto.Email);
 

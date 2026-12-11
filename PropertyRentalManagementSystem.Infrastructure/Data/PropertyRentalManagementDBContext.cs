@@ -348,6 +348,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
             entity.Property(e => e.MonthlyRent).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.UnitNumber).HasMaxLength(20);
             entity.Property(e => e.UnitStatus).HasMaxLength(30);
+            entity.Property(e => e.IsActive).HasDefaultValue(true);
 
             entity.HasOne(d => d.Property).WithMany(p => p.Units)
                 .HasForeignKey(d => d.PropertyId)

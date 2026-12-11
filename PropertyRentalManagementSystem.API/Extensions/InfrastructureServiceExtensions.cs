@@ -3,6 +3,7 @@ using PropertyRentalManagementSystem.Application.Features.Auth.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.PropertyAssignments.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
+using PropertyRentalManagementSystem.Application.Features.Units.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
 using PropertyRentalManagementSystem.Infrastructure.Authentication;
 using PropertyRentalManagementSystem.Infrastructure.Data;
@@ -25,6 +26,7 @@ public static class InfrastructureServiceExtensions
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IAuthRepository, AuthRepository>();
         services.AddScoped<IPropertyAssignmentRepository, PropertyAssignmentRepository>();
+        services.AddScoped<IUnitRepository, UnitRepository>();
 
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 

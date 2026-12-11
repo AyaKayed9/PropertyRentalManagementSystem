@@ -33,11 +33,6 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<PropertySubTypeDto>> GetPropertySubTypeById(int propertySubTypeId)
         {
-            if (propertySubTypeId <= 0)
-            {
-                return BadRequest("Invalid Property SubType ID.");
-            }
-
             var propertySubType = await _propertySubTypeService.GetByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)
@@ -72,10 +67,6 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> UpdatePropertySubType(int propertySubTypeId, UpdatePropertySubTypeDto dto)
         {
-            if (propertySubTypeId <= 0)
-            {
-                return BadRequest("Invalid Property SubType ID.");
-            }
             var isUpdated = await _propertySubTypeService.UpdateAsync(propertySubTypeId, dto);
 
             if (!isUpdated)
@@ -92,12 +83,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> DeletePropertySubType(int propertySubTypeId)
-        {
-            if (propertySubTypeId <= 0)
-            {
-                return BadRequest("Invalid Property SubType ID.");
-            }
-
+        {           
             var isDeleted = await _propertySubTypeService.DeleteAsync(propertySubTypeId);
 
             if (!isDeleted)

@@ -37,11 +37,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<ActionResult<UserDto>> GetUserById(int userId)
-        {
-            if (userId <= 0)
-            {
-                return BadRequest("Invalid User ID.");
-            }
+        {           
             var user = await _userService.GetByIdAsync(userId);
 
             if (user == null)
@@ -76,11 +72,6 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> UpdateUser(int userId, UpdateUserDto dto)
         {
-            if (userId <= 0)
-            {
-                return BadRequest("Invalid User ID.");
-            }
-
             var isUpdated = await _userService.UpdateAsync(userId, dto);
 
             if (!isUpdated)
@@ -98,12 +89,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> UpdateUserStatus(int userId, UpdateUserStatusDto dto)
-        {
-            if (userId <= 0)
-            {
-                return BadRequest("Invalid User ID.");
-            }
-
+        {           
             var isUpdated = await _userService.UpdateStatusAsync(userId, dto);
 
             if (!isUpdated)
@@ -146,11 +132,6 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> UpdateUserRoles(int userId, UpdateUserRolesDto dto)
         {
-            if (userId <= 0)
-            {
-                return BadRequest("Invalid User ID.");
-            }
-
             var isUpdated = await _userService.UpdateUserRolesAsync(userId, dto);
 
             if (!isUpdated)

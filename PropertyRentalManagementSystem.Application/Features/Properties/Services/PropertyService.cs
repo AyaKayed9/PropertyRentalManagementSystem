@@ -28,19 +28,21 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
         {
             return _propertyRepository.GetAllArchivedAsync();
         }
-        public Task<PropertyDto?> GetByIdAsync(int propertyId)
+        public async Task<PropertyDto> GetByIdAsync(int propertyId)
         {
-            return _propertyRepository.GetByIdAsync(propertyId);
+            if (propertyId <= 0)
+                throw new ArgumentException("Invalid Property ID.");
+
+            var property = await _propertyRepository.GetByIdAsync(propertyId);
+
+            if (property == null)
+                throw new KeyNotFoundException("Property not found.");
+
+            return property;
         }
         public async Task<PropertyDto> CreateAsync(CreatePropertyDto dto)
         {
-
-            var validationResult = await _createValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _createValidator.ValidateAndThrowAsync(dto);
 
             if (!await _propertyRepository.PropertyTypeExistsAsync(dto.PropertyTypeId))
             {
@@ -56,18 +58,16 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
         }
         public async Task<bool> UpdateAsync(int propertyId, UpdatePropertyDto dto)
         {
+            if (propertyId <= 0)
+                throw new ArgumentException("Invalid Property ID.");
+
+            await _updateValidator.ValidateAndThrowAsync(dto);                      
+
             var property = await _propertyRepository.GetEntityByIdAsync(propertyId);
 
             if (property == null)
             {
                 return false;
-            }
-
-            var validationResult = await _updateValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new ValidationException(validationResult.Errors);
             }
 
             if (!await _propertyRepository.PropertyTypeExistsAsync(dto.PropertyTypeId))
@@ -83,10 +83,16 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
         }
         public Task<bool> ActivateAsync(int propertyId)
         {
+            if (propertyId <= 0)
+                throw new ArgumentException("Invalid Property ID.");
+
             return _propertyRepository.ActivateAsync(propertyId);
         }
         public Task<bool> DeactivateAsync(int propertyId)
         {
+            if (propertyId <= 0)
+                throw new ArgumentException("Invalid Property ID.");
+
             return _propertyRepository.DeactivateAsync(propertyId);
         }
     }

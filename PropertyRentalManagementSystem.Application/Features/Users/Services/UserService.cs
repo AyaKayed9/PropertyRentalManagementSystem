@@ -1,43 +1,50 @@
-﻿using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
+﻿using FluentValidation;
+using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
 using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
 using PropertyRentalManagementSystem.Application.Features.Users.Mappings;
-using PropertyRentalManagementSystem.Application.Features.Users.Validators;
 
 namespace PropertyRentalManagementSystem.Application.Features.Users.Services
 {
     public class UserService : IUserService
     {
         private readonly IUserRepository _userRepository;
-        private readonly CreateUserValidator _createUserValidator;
-        private readonly UpdateUserValidator _updateUserValidator;
-        private readonly UpdateMyProfileValidator _updateMyProfileValidator;
+        private readonly IValidator<CreateUserDto> _createValidator;
+        private readonly IValidator<UpdateUserDto> _updateValidator;
+        private readonly IValidator<UpdateMyProfileDto> _updateMyProfileValidator;
+        private readonly IValidator<UpdateUserRolesDto> _updateUserRolesValidator;
 
-
-        public UserService(IUserRepository userRepository, CreateUserValidator createuserValidator,
-                           UpdateUserValidator updateUserValidator, UpdateMyProfileValidator updateMyProfileValidator)
+        public UserService(IUserRepository userRepository, IValidator<CreateUserDto> createValidator,
+                           IValidator<UpdateUserDto> updateValidator,IValidator<UpdateMyProfileDto> updateMyProfileValidator,
+                           IValidator<UpdateUserRolesDto> updateUserRolesValidator)
         {
             _userRepository = userRepository;
-            _createUserValidator = createuserValidator;
-            _updateUserValidator = updateUserValidator;
+            _createValidator = createValidator;
+            _updateValidator = updateValidator;
             _updateMyProfileValidator = updateMyProfileValidator;
+            _updateUserRolesValidator = updateUserRolesValidator;
         }
 
         public Task<List<UserDto>> GetAllAsync()
         {
             return _userRepository.GetAllAsync();
         }
-        public Task<UserDto?> GetByIdAsync(int userId)
+        public async Task<UserDto> GetByIdAsync(int userId)
         {
-            return _userRepository.GetByIdAsync(userId);
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
+            var user = await _userRepository.GetByIdAsync(userId);
+
+            if(user == null)
+            {
+                throw new KeyNotFoundException("User not found.");
+            }
+
+            return user;
         }
         public async Task<UserDto> CreateAsync(CreateUserDto dto)
         {
-            var validationResult = await _createUserValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _createValidator.ValidateAndThrowAsync(dto);
 
             var roles = await _userRepository.GetRolesByIdAsync(dto.RoleIds);
 
@@ -56,6 +63,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
 
         public async Task<bool> UpdateAsync(int userId, UpdateUserDto dto)
         {
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
             var user = await _userRepository.GetEntityByIdAsync(userId);
 
             if (user == null)
@@ -63,12 +73,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
                 return false;
             }
 
-            var validationResult = await _updateUserValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _updateValidator.ValidateAndThrowAsync(dto);
 
             dto.UpdateEntity(user);
 
@@ -78,6 +83,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
         }
         public async Task<bool> UpdateStatusAsync(int userId, UpdateUserStatusDto dto)
         {
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
             var user = await _userRepository.GetEntityByIdAsync(userId);
 
             if (user == null)
@@ -93,6 +101,9 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
         }
         public async Task<bool> UpdateProfileAsync(int userId, UpdateMyProfileDto dto)
         {
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
             var user = await _userRepository.GetEntityByIdAsync(userId);
 
             if (user == null)
@@ -100,12 +111,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
                 return false;
             }
 
-            var validationResult = await _updateMyProfileValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _updateMyProfileValidator.ValidateAndThrowAsync(dto);
 
             dto.UpdateEntity(user);
 
@@ -115,6 +121,11 @@ namespace PropertyRentalManagementSystem.Application.Features.Users.Services
         }
         public async Task<bool> UpdateUserRolesAsync(int userId, UpdateUserRolesDto dto)
         {
+            if (userId <= 0)
+                throw new ArgumentException("Invalid user ID.");
+
+            await _updateUserRolesValidator.ValidateAndThrowAsync(dto);
+
             var user = await _userRepository.GetEntityByIdAsync(userId);
 
             if (user == null)

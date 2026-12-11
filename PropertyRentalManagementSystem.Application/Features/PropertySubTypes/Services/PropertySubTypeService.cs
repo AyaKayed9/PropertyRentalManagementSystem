@@ -26,18 +26,22 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
             return _propertySubTypeRepository.GetAllAsync();
         }
 
-        public Task<PropertySubTypeDto?> GetByIdAsync(int propertySubTypeId)
+        public async Task<PropertySubTypeDto> GetByIdAsync(int propertySubTypeId)
         {
-            return _propertySubTypeRepository.GetByIdAsync(propertySubTypeId);
+            if (propertySubTypeId <= 0)
+                throw new ArgumentException("Invalid Property subtype ID.");
+
+            var propertySubType = await _propertySubTypeRepository.GetByIdAsync(propertySubTypeId);
+            if (propertySubType == null) 
+            {
+                throw new KeyNotFoundException("Property subtype not found.");
+            }
+
+            return propertySubType;
         }
         public async Task<PropertySubTypeDto> CreateAsync(CreatePropertySubTypeDto dto)
         {
-            var validationResult = await _createValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _createValidator.ValidateAndThrowAsync(dto);
             if (!await _propertySubTypeRepository.PropertyTypeExistsAsync(dto.PropertyTypeId))
             {
                 throw new ArgumentException("Invalid Property Type.");
@@ -51,6 +55,9 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
         }
         public async Task<bool> UpdateAsync(int propertySubTypeId, UpdatePropertySubTypeDto dto)
         {
+            if (propertySubTypeId <= 0)
+                throw new ArgumentException("Invalid Property subtype ID.");
+
             var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)
@@ -58,12 +65,7 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
                 return false;
             }
 
-            var validationResult = await _updateValidator.ValidateAsync(dto);
-
-            if (!validationResult.IsValid)
-            {
-                throw new FluentValidation.ValidationException(validationResult.Errors);
-            }
+            await _updateValidator.ValidateAndThrowAsync(dto);
 
             if (!await _propertySubTypeRepository.PropertyTypeExistsAsync(dto.PropertyTypeId))
             {
@@ -79,6 +81,9 @@ namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.S
 
         public async Task<bool> DeleteAsync(int propertySubTypeId)
         {
+            if (propertySubTypeId <= 0)
+                throw new ArgumentException("Invalid Property subtype ID.");
+
             var propertySubType = await _propertySubTypeRepository.GetEntityByIdAsync(propertySubTypeId);
 
             if (propertySubType == null)

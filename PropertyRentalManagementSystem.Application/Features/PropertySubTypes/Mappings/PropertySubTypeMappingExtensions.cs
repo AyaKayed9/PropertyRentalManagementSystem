@@ -1,5 +1,4 @@
-﻿
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
+﻿using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
 namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Mappings

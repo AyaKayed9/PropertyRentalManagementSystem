@@ -27,6 +27,5 @@ namespace PropertyRentalManagementSystem.API.Controllers
 
             return Ok(result);
         }
-
     }
 }

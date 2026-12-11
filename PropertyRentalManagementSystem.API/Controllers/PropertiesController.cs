@@ -58,19 +58,8 @@ namespace PropertyRentalManagementSystem.API.Controllers
             {
                 return Forbid();
             }
-
-            if (propertyId <= 0)
-            {
-                return BadRequest("Invalid Property ID.");
-            }
-
-            var property = await _propertyService.GetByIdAsync(propertyId);
-
-            if (property == null)
-            {
-                return NotFound();
-            }
-
+            var property = await _propertyService.GetByIdAsync(propertyId);        
+                        
             return Ok(property);
         }
         [HttpPost]
@@ -82,7 +71,6 @@ namespace PropertyRentalManagementSystem.API.Controllers
 
         public async Task<ActionResult<PropertyDto>> CreateProperty(CreatePropertyDto dto)
         {
-
             var property = await _propertyService.CreateAsync(dto);
 
             return CreatedAtAction(nameof(GetPropertyById),
@@ -100,12 +88,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
 
         public async Task<IActionResult> UpdateProperty(int propertyId, UpdatePropertyDto dto)
-        {
-            if (propertyId <= 0)
-            {
-                return BadRequest("Invalid Property ID.");
-            }
-
+        {          
             var isUpdated = await _propertyService.UpdateAsync(propertyId, dto);
 
             if (!isUpdated)
@@ -123,12 +106,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
 
         public async Task<IActionResult> ActivateProperty(int propertyId)
-        {
-            if (propertyId <= 0)
-            {
-                return BadRequest("Invalid Property ID.");
-            }
-
+        {          
             var isActivated = await _propertyService.ActivateAsync(propertyId);
             if (!isActivated)
                 return NotFound("Property not found.");
@@ -146,12 +124,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
 
         public async Task<IActionResult> DeactivateProperty(int propertyId)
-        {
-            if (propertyId <= 0)
-            {
-                return BadRequest("Invalid Property ID.");
-            }
-
+        {            
             var isDeactivated = await _propertyService.DeactivateAsync(propertyId);
             if (!isDeactivated)
                 return NotFound("Property not found.");
