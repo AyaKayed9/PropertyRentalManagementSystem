@@ -1,11 +1,9 @@
 ﻿using FluentValidation;
 using PropertyRentalManagementSystem.Application.Features.Properties.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Properties.Mappings;
 
-namespace PropertyRentalManagementSystem.Application.Features.Properties.Services
+namespace PropertyRentalManagementSystem.Application.Features.Properties
 {
-    public class PropertyService : IPropertyService
+    public class PropertyService 
     {
         private readonly IPropertyRepository _propertyRepository;
         private readonly IValidator<CreatePropertyDto> _createValidator;
@@ -63,7 +61,7 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
 
             await _updateValidator.ValidateAndThrowAsync(dto);                      
 
-            var property = await _propertyRepository.GetEntityByIdAsync(propertyId);
+            var property = await _propertyRepository.GetActiveEntityByIdAsync(propertyId);
 
             if (property == null)
             {
@@ -81,19 +79,35 @@ namespace PropertyRentalManagementSystem.Application.Features.Properties.Service
 
             return true;
         }
-        public Task<bool> ActivateAsync(int propertyId)
+        public async Task<bool> ActivateAsync(int propertyId)
         {
             if (propertyId <= 0)
                 throw new ArgumentException("Invalid Property ID.");
+            var property = await _propertyRepository.GetArchivedEntityByIdAsync(propertyId);
 
-            return _propertyRepository.ActivateAsync(propertyId);
+            if (property == null)
+                return false;
+
+            property.IsActive = true;
+
+            await _propertyRepository.UpdateAsync();
+
+            return true;
         }
-        public Task<bool> DeactivateAsync(int propertyId)
+        public async Task<bool> DeactivateAsync(int propertyId)
         {
             if (propertyId <= 0)
                 throw new ArgumentException("Invalid Property ID.");
+            var property = await _propertyRepository.GetActiveEntityByIdAsync(propertyId);
 
-            return _propertyRepository.DeactivateAsync(propertyId);
+            if (property == null)
+                return false;
+
+            property.IsActive = false;
+
+            await _propertyRepository.UpdateAsync();
+
+            return true;
         }
     }
 }

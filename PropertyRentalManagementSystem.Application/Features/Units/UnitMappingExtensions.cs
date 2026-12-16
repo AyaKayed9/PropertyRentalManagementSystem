@@ -1,7 +1,7 @@
 ﻿using PropertyRentalManagementSystem.Application.Features.Units.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
-namespace PropertyRentalManagementSystem.Application.Features.Units.Mappings
+namespace PropertyRentalManagementSystem.Application.Features.Units
 {
     public static class UnitMappingExtensions
     {

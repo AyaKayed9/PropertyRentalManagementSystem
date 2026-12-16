@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PropertyRentalManagementSystem.Application.Common;
+using PropertyRentalManagementSystem.Application.Features.Units;
 using PropertyRentalManagementSystem.Application.Features.Units.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Units.Interfaces;
 
 namespace PropertyRentalManagementSystem.API.Controllers
 {
@@ -11,11 +11,11 @@ namespace PropertyRentalManagementSystem.API.Controllers
     [ApiController]
     public class UnitsController : ControllerBase
     {
-        private readonly IUnitService _unitService;
+        private readonly UnitService _unitService;
         private readonly IAuthorizationService _authorizationService;
 
         public UnitsController(
-            IUnitService unitService,
+            UnitService unitService,
             IAuthorizationService authorizationService)
         {
             _unitService = unitService;

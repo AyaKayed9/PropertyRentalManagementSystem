@@ -30,6 +30,7 @@ public partial class PropertyRentalManagementDBContext : DbContext
     public DbSet<Unit> Units { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<PropertyAssignment> PropertyAssignments { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -418,6 +419,34 @@ public partial class PropertyRentalManagementDBContext : DbContext
                 .IsUnique()
                 .HasFilter("[EndedAt] IS NULL")
                 .HasDatabaseName("UX_PropertyAssignments_ActiveProperty");
+        });
+
+        modelBuilder.Entity<RefreshToken>(entity =>
+        {
+            entity.HasKey(e => e.RefreshTokenId);
+
+            entity.HasIndex(e => e.TokenHash)
+                .IsUnique()
+                .HasDatabaseName("UX_RefreshTokens_TokenHash");
+
+            entity.Property(e => e.TokenHash)
+                .HasMaxLength(64)
+                .IsUnicode(false);
+
+            entity.Property(e => e.CreatedAt)
+                .HasColumnType("datetime2");
+
+            entity.Property(e => e.ExpiresAt)
+                .HasColumnType("datetime2");
+
+            entity.Property(e => e.RevokedAt)
+                .HasColumnType("datetime2");
+
+            entity.HasOne(e => e.User)
+                .WithMany(u => u.RefreshTokens)
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RefreshTokens_Users");
         });
 
         OnModelCreatingPartial(modelBuilder);

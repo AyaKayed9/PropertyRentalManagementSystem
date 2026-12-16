@@ -1,7 +1,7 @@
 ﻿using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
-namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Mappings
+namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes
 {
     public static class PropertySubTypeMappingExtensions
     {

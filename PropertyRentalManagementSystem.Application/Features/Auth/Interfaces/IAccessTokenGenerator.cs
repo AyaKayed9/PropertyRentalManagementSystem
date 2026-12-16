@@ -2,8 +2,8 @@
 
 namespace PropertyRentalManagementSystem.Application.Features.Auth.Interfaces
 {
-    public interface IAuthService
+    public interface IAccessTokenGenerator
     {
-        Task<LoginResponseDto> LoginAsync(LoginRequestDto dto);
+        GeneratedTokenDto GenerateToken(int userId, List<string> roles);
     }
 }

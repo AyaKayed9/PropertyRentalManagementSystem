@@ -1,12 +1,10 @@
 ﻿using FluentValidation;
 using PropertyRentalManagementSystem.Application.Common;
 using PropertyRentalManagementSystem.Application.Features.Units.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Units.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Units.Mappings;
 
-namespace PropertyRentalManagementSystem.Application.Features.Units.Services
+namespace PropertyRentalManagementSystem.Application.Features.Units
 {
-    public class UnitService : IUnitService
+    public class UnitService 
     {
         private readonly IUnitRepository _unitRepository;
         private readonly IValidator<CreateUnitDto> _createValidator;

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using PropertyRentalManagementSystem.Application.Features.Auth;
 using PropertyRentalManagementSystem.Infrastructure.Authentication;
 using System.Text;
 
@@ -11,12 +12,21 @@ public static class AuthenticationExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.Configure<JwtSettings>(
-            configuration.GetSection("JwtSettings"));
+        services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
+        services.Configure<RefreshTokenSettings>(configuration.GetSection("RefreshTokenSettings"));
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        context.Token = context.Request.Cookies["AccessToken"];
+                        return Task.CompletedTask;
+                    }
+                };
+
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
@@ -34,6 +44,7 @@ public static class AuthenticationExtensions
                 };
             });
 
+       
         return services;
     }
 }

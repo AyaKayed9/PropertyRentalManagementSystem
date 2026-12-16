@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PropertyRentalManagementSystem.Application.Features.Properties;
 using PropertyRentalManagementSystem.Application.Features.Properties.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
 
 namespace PropertyRentalManagementSystem.API.Controllers
 {
@@ -10,9 +10,9 @@ namespace PropertyRentalManagementSystem.API.Controllers
     [ApiController]
     public class PropertiesController : ControllerBase
     {
-        private readonly IPropertyService _propertyService;
+        private readonly PropertyService _propertyService;
         private readonly IAuthorizationService _authorizationService;
-        public PropertiesController(IPropertyService propertyService, IAuthorizationService authorizationService)
+        public PropertiesController(PropertyService propertyService, IAuthorizationService authorizationService)
         {
             _propertyService = propertyService;
             _authorizationService = authorizationService;

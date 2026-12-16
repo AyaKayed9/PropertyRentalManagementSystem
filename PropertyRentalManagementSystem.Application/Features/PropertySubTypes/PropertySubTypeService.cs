@@ -1,12 +1,10 @@
 ﻿using FluentValidation;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Mappings;
 
 
-namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Services
+namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes
 {
-    public class PropertySubTypeService : IPropertySubTypeService
+    public class PropertySubTypeService 
     {
         private readonly IPropertySubTypeRepository _propertySubTypeRepository;
         private readonly IValidator<CreatePropertySubTypeDto> _createValidator;

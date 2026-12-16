@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using PropertyRentalManagementSystem.Application.Features.PropertyAssignments.Interfaces;
+using PropertyRentalManagementSystem.Application.Features.PropertyAssignments;
 using PropertyRentalManagementSystem.Infrastructure.Data;
 
 namespace PropertyRentalManagementSystem.Infrastructure.Repositories

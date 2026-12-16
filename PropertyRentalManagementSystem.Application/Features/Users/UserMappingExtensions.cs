@@ -1,7 +1,7 @@
 ﻿using PropertyRentalManagementSystem.Domain.Entities;
 using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
 
-namespace PropertyRentalManagementSystem.Application.Features.Users.Mappings
+namespace PropertyRentalManagementSystem.Application.Features.Users
 {
     public static class UserMappingExtensions
     {

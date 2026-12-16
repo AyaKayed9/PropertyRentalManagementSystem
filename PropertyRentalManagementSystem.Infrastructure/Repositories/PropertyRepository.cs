@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PropertyRentalManagementSystem.Application.Features.Properties;
 using PropertyRentalManagementSystem.Application.Features.Properties.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
 using PropertyRentalManagementSystem.Domain.Entities;
 using PropertyRentalManagementSystem.Infrastructure.Data;
 
@@ -51,10 +51,29 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
                             IsActive = p.IsActive
                         }).ToListAsync();
         }
+        public Task<PropertyDto?> GetArchivedByIdAsync(int propertyId)
+        {
+            return _context.Properties
+                .Where(p => p.PropertyId == propertyId && !p.IsActive)
+                .Select(p => new PropertyDto
+                {
+                    PropertyId = p.PropertyId,
+                    PropertyTypeId = p.PropertyTypeId,
+                    Title = p.Title,
+                    Description = p.Description,
+                    PropertyStatus = p.PropertyStatus,
+                    City = p.City,
+                    StreetAddress = p.StreetAddress,
+                    AreaSize = p.AreaSize,
+                    YearBuilt = p.YearBuilt,
+                    IsActive = p.IsActive
+                })
+                .FirstOrDefaultAsync();
+        }
         public Task<PropertyDto?> GetByIdAsync(int propertyId)
         {
             return _context.Properties
-                        .Where(p => p.PropertyId == propertyId)
+                        .Where(p => p.PropertyId == propertyId && p.IsActive)
                         .Select(p => new PropertyDto
                         {
                             PropertyId = p.PropertyId,
@@ -78,27 +97,20 @@ namespace PropertyRentalManagementSystem.Infrastructure.Repositories
             _context.Properties.Add(property);
             return _context.SaveChangesAsync();
         }
-        public Task<Property?> GetEntityByIdAsync(int propertyId)
+        public Task<Property?> GetActiveEntityByIdAsync(int propertyId)
         {
             return _context.Properties
-                           .FirstOrDefaultAsync(p => p.PropertyId == propertyId);
+                           .FirstOrDefaultAsync(p => p.PropertyId == propertyId && p.IsActive);
+        }
+        public Task<Property?> GetArchivedEntityByIdAsync(int propertyId)
+        {
+            return _context.Properties
+                          .FirstOrDefaultAsync(p => p.PropertyId == propertyId && !p.IsActive);
         }
         public async Task UpdateAsync()
         {
             await _context.SaveChangesAsync();
         }
-        public async Task<bool> ActivateAsync(int propertyId)
-        {
-            return await _context.Properties
-                .Where(p => p.PropertyId == propertyId)
-                .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.IsActive, true)) > 0;
-        }
-        public async Task<bool> DeactivateAsync(int propertyId)
-        {
-            return await _context.Properties
-                .Where(p => p.PropertyId == propertyId)
-                .ExecuteUpdateAsync(setters =>
-                    setters.SetProperty(p => p.IsActive, false)) > 0;
-        }
+      
     }
 }

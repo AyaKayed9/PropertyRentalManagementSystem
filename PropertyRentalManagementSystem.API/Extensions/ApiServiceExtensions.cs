@@ -1,4 +1,5 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.OpenApi.Models;
 
 namespace PropertyRentalManagementSystem.API.Extensions;
 
@@ -7,8 +8,10 @@ public static class ApiServiceExtensions
     public static IServiceCollection AddApiServices(
         this IServiceCollection services)
     {
-        services.AddControllers();
-        services.AddEndpointsApiExplorer();
+        services.AddControllersWithViews(options =>
+        {
+            options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+        }); services.AddEndpointsApiExplorer();
 
         services.AddSwaggerGen(options =>
         {

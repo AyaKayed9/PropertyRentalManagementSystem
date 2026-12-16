@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PropertyRentalManagementSystem.Application.Features.Users;
 using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
 using PropertyRentalManagementSystem.Domain.Entities;
 using PropertyRentalManagementSystem.Infrastructure.Data;
 

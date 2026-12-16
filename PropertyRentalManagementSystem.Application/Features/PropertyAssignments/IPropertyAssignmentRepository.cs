@@ -1,4 +1,4 @@
-﻿namespace PropertyRentalManagementSystem.Application.Features.PropertyAssignments.Interfaces
+﻿namespace PropertyRentalManagementSystem.Application.Features.PropertyAssignments
 {
     public interface IPropertyAssignmentRepository
     {

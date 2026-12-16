@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PropertyRentalManagementSystem.Application.Features.Auth.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Properties.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.PropertyAssignments.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Units.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
+using PropertyRentalManagementSystem.Application.Features.Properties;
+using PropertyRentalManagementSystem.Application.Features.PropertyAssignments;
+using PropertyRentalManagementSystem.Application.Features.PropertySubTypes;
+using PropertyRentalManagementSystem.Application.Features.Units;
+using PropertyRentalManagementSystem.Application.Features.Users;
 using PropertyRentalManagementSystem.Infrastructure.Authentication;
 using PropertyRentalManagementSystem.Infrastructure.Data;
 using PropertyRentalManagementSystem.Infrastructure.Repositories;
@@ -28,8 +28,8 @@ public static class InfrastructureServiceExtensions
         services.AddScoped<IPropertyAssignmentRepository, PropertyAssignmentRepository>();
         services.AddScoped<IUnitRepository, UnitRepository>();
 
-        services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
-
+        services.AddScoped<IAccessTokenGenerator, AccessTokenGenerator>();
+        services.AddScoped<IRefreshTokenGenerator, RefreshTokenGenerator>();
         return services;
     }
 }

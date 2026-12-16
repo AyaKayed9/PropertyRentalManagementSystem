@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using PropertyRentalManagementSystem.Application.Features.Auth.DTOs;
 
-namespace PropertyRentalManagementSystem.Application.Features.Auth.Validators
+namespace PropertyRentalManagementSystem.Application.Features.Auth
 {
     public class AuthValidator : AbstractValidator<LoginRequestDto>
     {

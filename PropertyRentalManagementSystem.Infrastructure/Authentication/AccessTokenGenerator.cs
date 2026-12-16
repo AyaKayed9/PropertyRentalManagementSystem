@@ -8,10 +8,10 @@ using System.Text;
 
 namespace PropertyRentalManagementSystem.Infrastructure.Authentication
 {
-    public class JwtTokenGenerator : IJwtTokenGenerator
+    public class AccessTokenGenerator : IAccessTokenGenerator
     {
         public readonly JwtSettings _jwtSettings;
-        public JwtTokenGenerator(IOptions<JwtSettings> jwtSettings)
+        public AccessTokenGenerator(IOptions<JwtSettings> jwtSettings)
         {
             _jwtSettings = jwtSettings.Value;
         }

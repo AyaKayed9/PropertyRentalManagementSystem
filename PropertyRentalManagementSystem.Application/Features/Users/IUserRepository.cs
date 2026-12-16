@@ -1,7 +1,7 @@
 ﻿using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
-namespace PropertyRentalManagementSystem.Application.Features.Users.Interfaces
+namespace PropertyRentalManagementSystem.Application.Features.Users
 {
     public interface IUserRepository
     {

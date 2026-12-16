@@ -1,11 +1,9 @@
 ﻿using FluentValidation;
 using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
-using PropertyRentalManagementSystem.Application.Features.Users.Mappings;
 
-namespace PropertyRentalManagementSystem.Application.Features.Users.Services
+namespace PropertyRentalManagementSystem.Application.Features.Users
 {
-    public class UserService : IUserService
+    public class UserService
     {
         private readonly IUserRepository _userRepository;
         private readonly IValidator<CreateUserDto> _createValidator;

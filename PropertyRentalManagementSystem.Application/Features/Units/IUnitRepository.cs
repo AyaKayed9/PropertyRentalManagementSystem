@@ -2,7 +2,7 @@
 using PropertyRentalManagementSystem.Application.Features.Units.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
-namespace PropertyRentalManagementSystem.Application.Features.Units.Interfaces
+namespace PropertyRentalManagementSystem.Application.Features.Units
 {
     public interface IUnitRepository
     {

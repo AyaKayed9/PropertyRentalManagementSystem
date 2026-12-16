@@ -1,8 +1,7 @@
-﻿
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
+﻿using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
 using PropertyRentalManagementSystem.Domain.Entities;
 
-namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces
+namespace PropertyRentalManagementSystem.Application.Features.PropertySubTypes
 {
     public interface IPropertySubTypeRepository
     {

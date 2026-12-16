@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using PropertyRentalManagementSystem.API.Authorization.Requirements;
-using PropertyRentalManagementSystem.Application.Features.PropertyAssignments.Interfaces;
+using PropertyRentalManagementSystem.Application.Features.PropertyAssignments;
 using System.Security.Claims;
 
 namespace PropertyRentalManagementSystem.API.Authorization.Handlers
@@ -13,9 +13,11 @@ namespace PropertyRentalManagementSystem.API.Authorization.Handlers
         {
             _propertyAssignmentRepository = propertyAssignmentRepository;
         }
-        protected override async Task HandleRequirementAsync(AuthorizationHandlerContext context,
-                                                       PropertyAssignmentRequirement requirement,
-                                                       int resource)
+
+        protected override async Task HandleRequirementAsync(
+            AuthorizationHandlerContext context,
+            PropertyAssignmentRequirement requirement,
+            int propertyId)
         {
             if (context.User.IsInRole("Administrator"))
             {
@@ -23,13 +25,14 @@ namespace PropertyRentalManagementSystem.API.Authorization.Handlers
                 return;
             }
 
-            var userIdClaim = context.User.FindFirst(ClaimTypes.NameIdentifier);
-            if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+            var userIdClaim = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
             {
                 return;
             }
 
-            bool isAssigned = await _propertyAssignmentRepository.IsAssignedToUserAsync(resource, userId);
+            bool isAssigned = await _propertyAssignmentRepository.IsAssignedToUserAsync(propertyId, userId);
 
             if (isAssigned)
             {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PropertyRentalManagementSystem.Application.Features.Users;
 using PropertyRentalManagementSystem.Application.Features.Users.DTOs;
-using PropertyRentalManagementSystem.Application.Features.Users.Interfaces;
 using System.Security.Claims;
 
 namespace PropertyRentalManagementSystem.API.Controllers
@@ -11,8 +11,8 @@ namespace PropertyRentalManagementSystem.API.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        private readonly IUserService _userService;
-        public UsersController(IUserService userService)
+        private readonly UserService _userService;
+        public UsersController(UserService userService)
         {
             _userService = userService;
         }

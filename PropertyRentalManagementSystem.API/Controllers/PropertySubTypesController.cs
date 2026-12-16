@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PropertyRentalManagementSystem.Application.Features.PropertySubTypes;
 using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.DTOs;
-using PropertyRentalManagementSystem.Application.Features.PropertySubTypes.Interfaces;
 
 namespace PropertyRentalManagementSystem.API.Controllers
 {
@@ -10,8 +10,8 @@ namespace PropertyRentalManagementSystem.API.Controllers
     [ApiController]
     public class PropertySubTypesController : ControllerBase
     {
-        private readonly IPropertySubTypeService _propertySubTypeService;
-        public PropertySubTypesController(IPropertySubTypeService propertySubTypeService)
+        private readonly PropertySubTypeService _propertySubTypeService;
+        public PropertySubTypesController(PropertySubTypeService propertySubTypeService)
         {
             _propertySubTypeService = propertySubTypeService;
         }
