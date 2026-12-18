@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using PropertyRentalManagementSystem.Application.Features.Auth;
 using PropertyRentalManagementSystem.Application.Features.Auth.DTOs;
 
@@ -40,6 +41,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         }
         [AllowAnonymous]
         [HttpPost("login")]
+        [EnableRateLimiting("LoginLimiter")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -71,6 +73,7 @@ namespace PropertyRentalManagementSystem.API.Controllers
         }
         [AllowAnonymous]
         [HttpPost("refresh")]
+        [EnableRateLimiting("RefreshLimiter")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

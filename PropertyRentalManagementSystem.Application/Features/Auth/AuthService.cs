@@ -5,6 +5,7 @@ using PropertyRentalManagementSystem.Domain.Entities;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Logging;
 
 namespace PropertyRentalManagementSystem.Application.Features.Auth
 {
@@ -15,17 +16,20 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth
         private readonly RefreshTokenSettings _refreshTokenSettings;
         private readonly IAuthRepository _authRepository;
         private readonly IValidator<LoginRequestDto> _validator;
+        private readonly ILogger<AuthService> _logger;
         public AuthService(IAccessTokenGenerator accessTokenGenerator,
                            IAuthRepository authRepository,
                            IValidator<LoginRequestDto> validator,
                            IRefreshTokenGenerator refreshTokenGenerator,
-                           IOptions<RefreshTokenSettings> refreshTokenSettings)
+                           IOptions<RefreshTokenSettings> refreshTokenSettings,
+                           ILogger<AuthService> logger)
         {
             _accessTokenGenerator = accessTokenGenerator;
             _authRepository = authRepository;
             _validator = validator;
             _refreshTokenGenerator = refreshTokenGenerator;
             _refreshTokenSettings = refreshTokenSettings.Value;
+            _logger = logger;
         }
         private static string HashRefreshToken(string refreshToken)
         {
@@ -42,6 +46,8 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth
 
             if (user == null)
             {
+                _logger.LogWarning("Failed login attempt. Reason={Reason}",
+                                     "User not found");
                 throw new UnauthorizedAccessException("Invalid email or password");
             }
 
@@ -57,6 +63,8 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth
 
             if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
             {
+                _logger.LogWarning("Failed login attempt. Reason={Reason}",
+                                     "Invalid password");
                 throw new UnauthorizedAccessException("Invalid email or password.");
             }
 
@@ -99,14 +107,23 @@ namespace PropertyRentalManagementSystem.Application.Features.Auth
 
             if (storedRefreshToken == null)
             {
+                _logger.LogWarning("Failed login attempt. Reason={Reason}",
+                                     "User not found");
                 throw new UnauthorizedAccessException("Invalid or expired session.");
             }
             if (storedRefreshToken.RevokedAt != null)
             {
+                _logger.LogWarning(
+                                "Refresh token reuse attempt. UserId={UserId}",
+                                storedRefreshToken.UserId);
                 throw new UnauthorizedAccessException("Invalid or expired session.");
             }
             if (storedRefreshToken.ExpiresAt <= DateTime.UtcNow)
             {
+                _logger.LogWarning(
+                                     "Refresh token expired. UserId={UserId}",
+                                     storedRefreshToken.UserId
+                                 );
                 throw new UnauthorizedAccessException("Invalid or expired session.");
             }
             if (!storedRefreshToken.User.IsActive)
